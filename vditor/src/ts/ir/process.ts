@@ -142,6 +142,8 @@ export const processToolbar = (vditor: IVditor, actionBtn: Element, prefix: stri
             removeInline(range, vditor, "strong");
         } else if (commandName === "strike") {
             removeInline(range, vditor, "s");
+        } else if (commandName === "mark") {
+            removeInline(range, vditor, "mark");
         } else if (commandName === "inline-code") {
             removeInline(range, vditor, "code");
         } else if (commandName === "check" || commandName === "list" || commandName === "ordered-list") {
@@ -183,7 +185,7 @@ export const processToolbar = (vditor: IVditor, actionBtn: Element, prefix: stri
             useHighlight = false;
             actionBtn.classList.add("vditor-menu--current");
         } else if (commandName === "italic" || commandName === "bold" || commandName === "strike"
-            || commandName === "inline-code" || commandName === "code" || commandName === "table") {
+            || commandName === "mark" || commandName === "inline-code" || commandName === "code" || commandName === "table") {
             let html;
             if (range.toString() === "") {
                 html = `${prefix}<wbr>${suffix}`;

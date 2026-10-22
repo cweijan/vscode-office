@@ -175,6 +175,10 @@ export const highlightToolbarWYSIWYG = (vditor: IVditor) => {
             setCurrentToolbar(vditor.toolbar.elements, ["strike"]);
         }
 
+        if (hasClosestByMatchTag(typeElement, "MARK")) {
+            setCurrentToolbar(vditor.toolbar.elements, ["mark"]);
+        }
+
         const aElement = hasClosestByMatchTag(typeElement, "A");
         if (aElement) {
             setCurrentToolbar(vditor.toolbar.elements, ["link"]);
@@ -194,6 +198,12 @@ export const highlightToolbarWYSIWYG = (vditor: IVditor) => {
                     "bold",
                     "italic",
                     "strike",
+                    "underline",
+                    "mark",
+                    "text-color",
+                    "background-color",
+                    "text-style",
+                    "clear-format",
                     "line",
                     "quote",
                     "list",
@@ -204,6 +214,8 @@ export const highlightToolbarWYSIWYG = (vditor: IVditor) => {
                     "upload",
                     "link",
                     "table",
+                    "callout",
+                    "insert",
                 ]);
                 setCurrentToolbar(vditor.toolbar.elements, ["code"]);
             } else {
@@ -212,6 +224,12 @@ export const highlightToolbarWYSIWYG = (vditor: IVditor) => {
                     "bold",
                     "italic",
                     "strike",
+                    "underline",
+                    "mark",
+                    "text-color",
+                    "background-color",
+                    "text-style",
+                    "clear-format",
                     "line",
                     "quote",
                     "list",
@@ -726,6 +744,7 @@ export const genImagePopoverForElement = (vditor: IVditor, imgElement: HTMLImage
     };
 
     const updateSrc = () => {
+        delete imgElement.dataset.workspaceAbsoluteSrc;
         imgElement.setAttribute("src", normalizeLinkDestInput(srcInput.value));
         afterRenderEvent(vditor);
     };
@@ -787,7 +806,7 @@ export const genImagePopoverForElement = (vditor: IVditor, imgElement: HTMLImage
     const srcInput = document.createElement("input");
     srcInput.className = "vditor-link-popover__href vditor-input";
     srcInput.setAttribute("placeholder", window.VditorI18n.imageURL);
-    srcInput.value = imgElement.getAttribute("src") || "";
+    srcInput.value = imgElement.dataset.workspaceAbsoluteSrc || imgElement.getAttribute("src") || "";
     srcInput.oninput = () => {
         updateSrc();
     };
