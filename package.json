@@ -2,7 +2,7 @@
 	"name": "vscode-office",
 	"displayName": "Office Viewer",
 	"description": "View word, excel, powerpoint files and using WYSIWYG editor for markdown.",
-	"version": "4.2.1",
+	"version": "4.2.2",
 	"publisher": "cweijan",
 	"icon": "image/logo.png",
 	"engines": {
@@ -816,7 +816,7 @@
 	},
 	"scripts": {
 		"dev": "vite --mode=development",
-		"dev:web": "OFFICE_EXTENSION_TARGET=web vite --mode=development",
+		"dev:web": "cross-env OFFICE_EXTENSION_TARGET=web vite --mode=development",
 		"lint:fix": "eslint \"src/**/*.{ts,tsx}\" --fix",
 		"build": "vite build --mode=production",
 		"package": "vsce package --no-dependencies",
@@ -833,6 +833,7 @@
 		"@typescript-eslint/parser": "^8.62.1",
 		"@vitejs/plugin-react": "^6.0.2",
 		"chokidar": "^5.0.0",
+		"cross-env": "^10.1.0",
 		"esbuild": "^0.28.1",
 		"esbuild-plugin-copy": "2.1.1",
 		"eslint": "^9.39.4",
