@@ -112,11 +112,14 @@ async function writeSheetToExcelJs(worksheet: ExcelJS.Worksheet, workbook: Excel
             if (Number.isNaN(ci)) continue;
             const cellData = row.cells[ci];
             const excelCell = worksheet.getCell(ri + 1, ci + 1);
+            const isMergedWorker = excelCell.isMerged && excelCell.address !== excelCell.master.address;
             const hl = hyperlinks[hyperlinkKey(ri, ci)] as SpreadsheetHyperlink | undefined;
-            if (hl?.link) {
-                writeCellHyperlink(excelCell, cellData.text ?? '', hl);
-            } else {
-                setCellValue(excelCell, cellData.text ?? '');
+            if (!isMergedWorker) {
+                if (hl?.link) {
+                    writeCellHyperlink(excelCell, cellData.text ?? '', hl);
+                } else {
+                    setCellValue(excelCell, cellData.text ?? '');
+                }
             }
             if (cellData.style != null && styles[cellData.style]) {
                 applySpreadsheetStyle(excelCell, styles[cellData.style]);
