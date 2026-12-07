@@ -27,7 +27,12 @@ export async function activate(context: vscode.ExtensionContext) {
 	activateYaml(context);
 	activateXml(context);
 	activateGitHistory(context);
+	const officeRetainHidden = vscode.workspace.getConfiguration("vscode-office")
+		.get<boolean>("retainWebviewContext", false);
 	const viewOption = { webviewOptions: { retainContextWhenHidden: true } };
+	const markdownViewOption = {
+		webviewOptions: { retainContextWhenHidden: officeRetainHidden },
+	};
 	FileUtil.init(context)
 	ReactApp.init(context)
 	const markdownService = new MarkdownService(context);
@@ -41,8 +46,8 @@ export async function activate(context: vscode.ExtensionContext) {
 		vscode.commands.registerCommand('office.markdown.paste', () => { markdownService.loadClipboardImage() }),
 		vscode.commands.registerCommand('office.html.preview', uri => HtmlService.previewHtml(uri, context)),
 		vscode.workspace.registerTextDocumentContentProvider('decompile_java', new JavaDecompilerProvider(context)),
-		vscode.window.registerCustomEditorProvider("cweijan.markdownViewer", markdownEditorProvider, viewOption),
-		vscode.window.registerCustomEditorProvider("cweijan.markdownPreview", markdownEditorProvider, viewOption),
+		vscode.window.registerCustomEditorProvider("cweijan.markdownViewer", markdownEditorProvider, markdownViewOption),
+		vscode.window.registerCustomEditorProvider("cweijan.markdownPreview", markdownEditorProvider, markdownViewOption),
 		archiveViewerInstance.bindCustomEditor(viewOption),
 		classViewerInstance.bindCustomEditor(viewOption),
 		...viewerInstance.bindCustomEditors(viewOption)

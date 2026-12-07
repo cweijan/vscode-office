@@ -674,6 +674,33 @@
 						"default": true,
 						"markdownDescription": "Restore caret focus when opening a Markdown file. Scroll position is always restored."
 					},
+					"vscode-office.externalUpdateDebounceMs": {
+						"type": "number",
+						"default": 1000,
+						"minimum": 0,
+						"markdownDescription": "Debounce applying external document changes (e.g. Agent edits) to the Markdown WYSIWYG webview."
+					},
+					"vscode-office.externalUpdateMaxWaitMs": {
+						"type": "number",
+						"default": 1000,
+						"minimum": 0,
+						"markdownDescription": "Maximum wait before a pending external update is applied to the webview, even if debounce keeps resetting."
+					},
+					"vscode-office.deferExternalUpdateWhenHidden": {
+						"type": "boolean",
+						"default": true,
+						"markdownDescription": "When the Markdown editor tab is hidden, skip webview refresh until the tab is visible again."
+					},
+					"vscode-office.lazyMermaidOnExternalUpdate": {
+						"type": "boolean",
+						"default": true,
+						"markdownDescription": "Defer Mermaid rendering for off-screen diagrams when applying bulk external updates."
+					},
+					"vscode-office.retainWebviewContext": {
+						"type": "boolean",
+						"default": false,
+						"markdownDescription": "Keep the Markdown editor webview alive when the tab is hidden (`retainContextWhenHidden`). Disabling reduces memory use."
+					},
 					"vscode-office.workspacePathAsImageBasePath": {
 						"type": "boolean",
 						"default": false,

@@ -65,11 +65,21 @@ const clearMermaidElement = (item: HTMLElement) => {
     item.innerHTML = "";
 };
 
-const renderSingleMermaid = async (item: HTMLElement, code: string, index: number) => {
+const renderSingleMermaid = async (
+    item: HTMLElement,
+    code: string,
+    index: number,
+    vditor?: IVditor,
+    syncGeneration?: number,
+) => {
     clearMermaidElement(item);
     const renderId = `vditor-mermaid-${++renderCounter}-${Date.now()}-${index}`;
     try {
         const {svg, bindFunctions} = await mermaid.render(renderId, code, item);
+        if (vditor !== undefined && syncGeneration !== undefined
+            && vditor.externalSyncGeneration !== syncGeneration) {
+            return;
+        }
         item.innerHTML = svg;
         bindFunctions?.(item);
         item.setAttribute(MERMAID_PROCESSED_ATTR, "true");
@@ -96,6 +106,7 @@ const renderMermaidElements = async (
     const themeId = getThemeId(themeRoot, vditor);
     const themeConfig = buildMermaidInitConfig(themeId, themeRoot);
     mermaid.initialize({...MERMAID_BASE_CONFIG, ...themeConfig});
+    const syncGeneration = vditor?.externalSyncGeneration;
     for (let i = 0; i < mermaidElements.length; i++) {
         const item = mermaidElements[i] as HTMLElement;
         if (item.getAttribute(MERMAID_PROCESSED_ATTR) === "true") {
@@ -106,7 +117,7 @@ const renderMermaidElements = async (
             continue;
         }
         storeMermaidSource(item, code);
-        await renderSingleMermaid(item, code, i);
+        await renderSingleMermaid(item, code, i, vditor, syncGeneration);
         if (vditor) {
             ensureMermaidChrome(vditor, item);
         }

@@ -28,7 +28,12 @@ export async function activate(context: vscode.ExtensionContext) {
 	activateYaml(context);
 	activateXml(context);
 
+	const officeRetainHidden = vscode.workspace.getConfiguration('vscode-office')
+		.get<boolean>('retainWebviewContext', false);
 	const viewOption = { webviewOptions: { retainContextWhenHidden: true } };
+	const markdownViewOption = {
+		webviewOptions: { retainContextWhenHidden: officeRetainHidden },
+	};
 	const markdownService = new MarkdownService(context);
 	const markdownEditorProvider = new MarkdownEditorProvider(context, { isWeb: true });
 	const viewerInstance = new OfficeViewerProvider(context);
@@ -38,8 +43,8 @@ export async function activate(context: vscode.ExtensionContext) {
 		vscode.commands.registerCommand('office.markdown.switch', (uri) => { markdownService.switchEditor(uri); }),
 		vscode.commands.registerCommand('office.csv.switch', (uri) => { switchCsvEditor(uri); }),
 		vscode.commands.registerCommand('office.html.preview', (uri) => HtmlService.previewHtml(uri, context)),
-		vscode.window.registerCustomEditorProvider('cweijan.markdownViewer', markdownEditorProvider, viewOption),
-		vscode.window.registerCustomEditorProvider('cweijan.markdownPreview', markdownEditorProvider, viewOption),
+		vscode.window.registerCustomEditorProvider('cweijan.markdownViewer', markdownEditorProvider, markdownViewOption),
+		vscode.window.registerCustomEditorProvider('cweijan.markdownPreview', markdownEditorProvider, markdownViewOption),
 		...webUnsupportedViewer.bindCustomEditors(viewOption),
 		...viewerInstance.bindCustomEditors(viewOption),
 	);

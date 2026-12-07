@@ -376,19 +376,35 @@ class Vditor {
     }
 
     /** 设置编辑器内容 */
-    public setValue(markdown: string, clearStack = false) {
+    public setValue(
+        markdown: string,
+        clearStack = false,
+        options: { externalBulkSync?: boolean } = {},
+    ) {
+        this.vditor.externalSyncGeneration = (this.vditor.externalSyncGeneration ?? 0) + 1;
+        const lazySpecialPreviewBlocks = options.externalBulkSync === true;
         if (this.vditor.currentMode === "wysiwyg") {
             renderDomByMd(this.vditor, markdown, {
                 enableAddUndoStack: true,
                 enableHint: false,
                 enableInput: false,
+                lazySpecialPreviewBlocks,
             });
         } else {
             deactivateCodeMirrorsInScope(this.vditor, this.vditor.ir.element);
             this.vditor.ir.element.innerHTML = this.vditor.lute.Md2VditorIRDOM(markdown);
+            const isNearViewport = (element: HTMLElement) => {
+                const rect = element.getBoundingClientRect();
+                const margin = 200;
+                return rect.bottom >= -margin && rect.top <= window.innerHeight + margin;
+            };
             this.vditor.ir.element
                 .querySelectorAll(".vditor-ir__preview[data-render='2']")
                 .forEach((item: HTMLElement) => {
+                    const block = item.closest(".vditor-ir__node") as HTMLElement | null;
+                    if (lazySpecialPreviewBlocks && block && !isNearViewport(block)) {
+                        return;
+                    }
                     processCodeRender(item, this.vditor);
                 });
             renderCodeBlocks(this.vditor);

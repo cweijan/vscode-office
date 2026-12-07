@@ -659,6 +659,8 @@ interface IVditor {
     documentInitialLength?: number;
     /** recordHistory 相对 undoDelay 的放行倍数；-1 表示超大文档，仅 debounce 不强制 flush */
     historyMaxWaitFactor?: number;
+    /** Incremented on each setValue; stale async Mermaid renders are dropped */
+    externalSyncGeneration?: number;
     outline: {
         element: HTMLElement,
         init(vditor: IVditor): void,
