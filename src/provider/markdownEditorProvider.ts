@@ -175,9 +175,9 @@ export class MarkdownEditorProvider implements vscode.CustomTextEditorProvider {
             handler.emit("update", { content: updatedText, externalBulkSync: lazyMermaid });
         };
         const externalWebviewSync = new ExternalWebviewSyncScheduler({
-            getDebounceMs: () => config.get<number>("externalUpdateDebounceMs", 600),
+            getDebounceMs: () => config.get<number>("externalUpdateDebounceMs", 1000),
             getMaxWaitMs: (pending) => scaleExternalUpdateMaxWaitMs(
-                config.get<number>("externalUpdateMaxWaitMs", 2500),
+                config.get<number>("externalUpdateMaxWaitMs", 1000),
                 pending.length,
             ),
             onFlush: (text) => emitExternalWebviewUpdate(text),

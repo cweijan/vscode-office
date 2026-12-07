@@ -676,13 +676,13 @@
 					},
 					"vscode-office.externalUpdateDebounceMs": {
 						"type": "number",
-						"default": 600,
+						"default": 1000,
 						"minimum": 0,
 						"markdownDescription": "Debounce applying external document changes (e.g. Agent edits) to the Markdown WYSIWYG webview."
 					},
 					"vscode-office.externalUpdateMaxWaitMs": {
 						"type": "number",
-						"default": 2500,
+						"default": 1000,
 						"minimum": 0,
 						"markdownDescription": "Maximum wait before a pending external update is applied to the webview, even if debounce keeps resetting."
 					},
