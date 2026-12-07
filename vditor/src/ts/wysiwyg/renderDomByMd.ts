@@ -18,6 +18,7 @@ export const renderDomByMd = (vditor: IVditor, md: string, options = {
     enableAddUndoStack: true,
     enableHint: false,
     enableInput: true,
+    lazySpecialPreviewBlocks: false,
 }) => {
     const editorElement = vditor.wysiwyg.element;
     const html = vditor.lute.Md2VditorDOM(md);
@@ -35,11 +36,14 @@ export const renderDomByMd = (vditor: IVditor, md: string, options = {
         if (!parent) {
             return;
         }
-        // 普通代码块走懒加载 placeholder；数学 / mermaid / plantuml 始终渲染预览
+        // 普通代码块走懒加载 placeholder；数学 / mermaid / plantuml 默认始终渲染预览
         if (parent.getAttribute("data-type") === "code-block" && !isSpecialBlock(parent)) {
             if (!isNearViewport(parent)) {
                 return;
             }
+            return;
+        }
+        if (options.lazySpecialPreviewBlocks && isSpecialBlock(parent) && !isNearViewport(parent)) {
             return;
         }
         processCodeRender(item, vditor);

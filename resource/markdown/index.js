@@ -152,15 +152,32 @@ handler.on("open", async (md) => {
           editor.switchEditMode(update.editMode);
         }
       });
-      handler.on("update", content => {
+      let updateDebounceTimer;
+      let pendingUpdatePayload;
+      const applyExternalUpdate = (payload) => {
+        const normalized = typeof payload === 'string'
+          ? { content: payload, externalBulkSync: false }
+          : payload || { content: '', externalBulkSync: false };
+        const { content: nextContent, externalBulkSync } = normalized;
         if (document.querySelector("[data-type='yaml-front-matter'].vditor-code-block--cm .cm-editor.cm-focused")) {
           return;
         }
-        if (getMarkdownValue() === content) {
+        if (!nextContent || getMarkdownValue() === nextContent) {
           return;
         }
-        editor.setValue(content);
+        editor.setValue(nextContent, false, { externalBulkSync: !!externalBulkSync });
         editor.markSaved();
+      };
+      handler.on("update", (payload) => {
+        pendingUpdatePayload = payload;
+        if (updateDebounceTimer) {
+          clearTimeout(updateDebounceTimer);
+        }
+        updateDebounceTimer = setTimeout(() => {
+          updateDebounceTimer = undefined;
+          applyExternalUpdate(pendingUpdatePayload);
+          pendingUpdatePayload = undefined;
+        }, 150);
       })
       handler.on("insertImageMarkdown", (markdown) => {
         editor.insertMarkdown(markdown);

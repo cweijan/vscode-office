@@ -22,6 +22,10 @@ import { ViewerSettingsService } from '@/service/viewerSettingsService';
 import { fileTypeFromPath } from '@/service/officeViewType';
 import { parseWebviewResourceUri } from '@/common/webviewUri';
 import { MarkdownDocumentSync } from '@/service/markdown/documentSync';
+import {
+    ExternalWebviewSyncScheduler,
+    scaleExternalUpdateMaxWaitMs,
+} from '@/service/markdown/externalWebviewSync';
 import { openLinkedFile } from '@/service/markdown/linkedFile';
 
 function getRuntimePlatform(): string {
@@ -163,11 +167,32 @@ export class MarkdownEditorProvider implements vscode.CustomTextEditorProvider {
         const rootPath = webview.asWebviewUri(contextUri).toString();
 
         Holder.activeDocument = document;
+        const config = vscode.workspace.getConfiguration("vscode-office");
+        let externalDirtyWhileHidden = false;
+
+        const emitExternalWebviewUpdate = (updatedText: string) => {
+            const lazyMermaid = config.get<boolean>("lazyMermaidOnExternalUpdate", true);
+            handler.emit("update", { content: updatedText, externalBulkSync: lazyMermaid });
+        };
+        const externalWebviewSync = new ExternalWebviewSyncScheduler({
+            getDebounceMs: () => config.get<number>("externalUpdateDebounceMs", 600),
+            getMaxWaitMs: (pending) => scaleExternalUpdateMaxWaitMs(
+                config.get<number>("externalUpdateMaxWaitMs", 2500),
+                pending.length,
+            ),
+            onFlush: (text) => emitExternalWebviewUpdate(text),
+        });
+
         handler.panel.onDidChangeViewState(e => {
             Holder.activeDocument = e.webviewPanel.visible ? document : Holder.activeDocument
             if (e.webviewPanel.visible) {
                 this.updateCount(content)
                 this.countStatus.show()
+                externalWebviewSync.flush();
+                if (externalDirtyWhileHidden) {
+                    externalDirtyWhileHidden = false;
+                    emitExternalWebviewUpdate(content);
+                }
             } else {
                 this.countStatus.hide()
             }
@@ -199,10 +224,10 @@ export class MarkdownEditorProvider implements vscode.CustomTextEditorProvider {
             // re-parsing on every keystroke (ANTLR token recognition errors in console).
             documentSyncTimer = setTimeout(() => void flushDocumentSync(), 400);
         };
-        const config = vscode.workspace.getConfiguration("vscode-office");
         registerMarkdownWebview(uri, handler);
         handler.panel.onDidDispose(() => {
             void flushDocumentSync();
+            externalWebviewSync.dispose();
             unregisterMarkdownWebview(uri);
         });
         handler.on("init", async () => {
@@ -225,8 +250,12 @@ export class MarkdownEditorProvider implements vscode.CustomTextEditorProvider {
             // Echoing it back would replace the editor DOM and reset the cursor.
             if (documentSync.isWriteback(updatedText) || content == updatedText) return;
             content = updatedText;
-            this.updateCount(content)
-            handler.emit("update", updatedText)
+            this.updateCount(content);
+            if (config.get<boolean>("deferExternalUpdateWhenHidden", true) && !handler.panel.visible) {
+                externalDirtyWhileHidden = true;
+                return;
+            }
+            externalWebviewSync.schedule(updatedText);
         }).on("command", (command) => {
             vscode.commands.executeCommand(command)
         }).on("openLink", async (linkUri: string) => {
@@ -494,6 +523,7 @@ export class MarkdownEditorProvider implements vscode.CustomTextEditorProvider {
             language: vscode.env.language,
             isWeb: this.options.isWeb,
             isDev: this.context.extensionMode === vscode.ExtensionMode.Development,
+            lazyMermaidOnExternalUpdate: configuration.get<boolean>("lazyMermaidOnExternalUpdate", true),
         };
     }
 
