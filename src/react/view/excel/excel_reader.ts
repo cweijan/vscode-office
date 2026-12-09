@@ -4,6 +4,7 @@ import * as XLSX from 'xlsx';
 import { parseCsv } from './csvParser';
 import { decodeCsvBuffer } from './csvEncoding';
 import { DEFAULT_ROW_HEIGHT_PX, excelFreezeToExpr, excelRowHeightToPx, readAutofilterRef } from './excel_meta';
+import { normalizeFalseBooleanFonts } from './excel_font_booleans';
 import { readWorksheetSortStateXml } from './excel_sort_state';
 import { excelJsCellToStyle, StyleRegistry } from './excel_styles';
 import { mergeHyperlinkMaps, readCellHyperlink } from './excel_hyperlink';
@@ -313,7 +314,7 @@ const convertExcelJsWorkbook = (
 
 const loadWithExcelJs = async (buffer: ArrayBuffer): Promise<ExcelData> => {
     const workbook = new ExcelJS.Workbook();
-    await workbook.xlsx.load(buffer);
+    await workbook.xlsx.load(await normalizeFalseBooleanFonts(buffer));
     const sortStateXmlMap = await readWorkbookSortStateXml(buffer);
     return convertExcelJsWorkbook(workbook, sortStateXmlMap);
 };
