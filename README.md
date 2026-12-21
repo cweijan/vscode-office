@@ -95,7 +95,7 @@ npm ci
 - Web extension (Markdown, HTML and YAML in the browser): run `npm run dev:web`, then choose **Extension (Web)**.
 - Production build: `npm run build`. To package a `.vsix`: `npm run package`.
 
-After merging changes from Office Viewer, run `node scripts/rebrand.mjs`. It renames the original's IDs to `zion-docs.*` and warns if the ads came back. If `package.json` changed, run `npm install` and commit the updated `package-lock.json`.
+After merging changes from Office Viewer, run `node scripts/rebrand.mjs`. It renames the original's IDs to `zion-docs.*` and warns if the ads or the GPL-licensed nginx grammar came back. If `package.json` changed, run `npm install` and commit the updated `package-lock.json`.
 
 ## Credits
 

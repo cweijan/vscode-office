@@ -1,4 +1,4 @@
-These projects are copied into this repository rather than installed from npm. Each entry gives the files, the original project, the licence and the copyright lines. The full MIT, Apache 2.0, GPL 3.0, LGPL 2.1 and Mulan PSL v2 texts are in Part 3.
+These projects are copied into this repository rather than installed from npm. Each entry gives the files, the original project, the licence and the copyright lines. The full MIT, Apache 2.0, LGPL 2.1 and Mulan PSL v2 texts are in Part 3.
 
 ### Office Viewer
 
@@ -15,6 +15,8 @@ Files: `vditor/`, the Markdown editor, changed by Office Viewer and Zion Docs. S
 ```text
 Copyright (c) 2019-present B3log 开源, b3log.org
 ```
+
+Its highlighter for nginx code blocks, `vditor/src/ts/codeBlock/nginxLanguage.ts`, extends the nginx mode from the npm package `@codemirror/legacy-modes` (MIT, licence in Part 2).
 
 ### Lute
 
@@ -174,10 +176,6 @@ Files: `syntaxes/kusto.tmLanguage.json` and `syntaxes/kusto-language-configurati
 ```text
 Copyright 2016 Josef Sin
 ```
-
-### nginx grammar
-
-Files: `syntaxes/nginx.tmLanguage` and `syntaxes/nginx.configuration.json`. Source: [hangxingliu/vscode-nginx-conf-hint](https://github.com/hangxingliu/vscode-nginx-conf-hint), an earlier version of its grammar with some scope names changed. That project generates the grammar with the scripts in its repository. Licence: GNU General Public License 3.0.
 
 ### TOML grammar
 

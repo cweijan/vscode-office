@@ -79,26 +79,6 @@
 		],
 		"languages": [
 			{
-				"id": "nginx",
-				"aliases": [
-					"NGINX Conf",
-					"NGINX",
-					"nginx"
-				],
-				"extensions": [
-					".conf",
-					".conf.default",
-					".conf.template",
-					"mime.types",
-					"fastcgi_params",
-					"scgi_params",
-					"uwsgi_params",
-					"nginx.conf",
-					".nginx"
-				],
-				"configuration": "./syntaxes/nginx.configuration.json"
-			},
-			{
 				"id": "kotlin",
 				"aliases": [
 					"Kotlin"
@@ -164,14 +144,6 @@
 			}
 		],
 		"grammars": [
-			{
-				"language": "nginx",
-				"scopeName": "source.nginx",
-				"path": "./syntaxes/nginx.tmLanguage",
-				"embeddedLanguages": {
-					"meta.embedded.block.lua": "lua"
-				}
-			},
 			{
 				"language": "kotlin",
 				"scopeName": "source.kotlin",

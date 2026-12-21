@@ -51,7 +51,6 @@ const FULL_TEXTS = [
     { file: 'MIT.txt', title: 'MIT License', intro: 'The copyright lines are with each entry in Part 1.' },
     { file: 'ISC.txt', title: 'ISC License', intro: 'For the packages in Part 2 that include no licence file.' },
     { file: 'Apache-2.0.txt', title: 'Apache License 2.0' },
-    { file: 'GPL-3.0.txt', title: 'GNU General Public License 3.0' },
     { file: 'LGPL-2.1.txt', title: 'GNU Lesser General Public License 2.1' },
     { file: 'MulanPSL-2.0.txt', title: 'Mulan Permissive Software License, Version 2' },
 ];
