@@ -27,7 +27,7 @@ const NEW = 'zion-docs';
 const OLD = ['vscode-office', 'office', 'cweijan'];
 
 // What package.json should say about this extension. The script only warns if it doesn't.
-const IDENTITY = { name: 'zion-docs', displayName: 'Zion Docs', publisher: 'zion' };
+const IDENTITY = { name: 'zion-docs', displayName: 'Zion Docs', publisher: 'zion-tech' };
 
 // Setting names that package.json no longer has, but docs/telemetry.md still mentions.
 const EXTRA_IDS = ['zion-docs.enableTelemetry'];
