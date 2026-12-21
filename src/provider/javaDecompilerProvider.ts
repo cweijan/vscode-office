@@ -90,12 +90,19 @@ export class JavaDecompilerProvider implements TextDocumentContentProvider {
     private async decompileClass(classPath: string): Promise<string> {
         const tempDir = mkdtempSync(join(tmpdir(), 'zion-docs-decompile-'));
         try {
-            await execFileAsync('java', [
-                '-cp', this.decompilerJar,
-                'org.jetbrains.java.decompiler.main.decompiler.ConsoleDecompiler',
-                classPath,
-                tempDir,
-            ], { maxBuffer: 16 * 1024 * 1024 });
+            try {
+                await execFileAsync('java', [
+                    '-cp', this.decompilerJar,
+                    'org.jetbrains.java.decompiler.main.decompiler.ConsoleDecompiler',
+                    classPath,
+                    tempDir,
+                ], { maxBuffer: 16 * 1024 * 1024 });
+            } catch (error) {
+                if ((error as NodeJS.ErrnoException)?.code === 'ENOENT') {
+                    throw new Error('Java was not found. Install Java and make sure the "java" command is on your PATH to view .class files.');
+                }
+                throw error;
+            }
 
             const javaFile = join(tempDir, `${parse(classPath).name.replace(/\.class$/i, '')}.java`);
             if (!existsSync(javaFile)) {
