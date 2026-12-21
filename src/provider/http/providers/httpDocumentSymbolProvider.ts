@@ -1,4 +1,3 @@
-import * as url from 'url';
 import { CancellationToken, DocumentSymbolProvider, Location, Range, SymbolInformation, SymbolKind, TextDocument } from 'vscode';
 import * as Constants from '../common/constants';
 import { createRequestParser } from '../models/requestParser';
@@ -76,7 +75,14 @@ export class HttpDocumentSymbolProvider implements DocumentSymbolProvider {
         const text = await VariableProcessor.processRawRequest(rawText);
         const parser = createRequestParser(text);
         const request = await parser.parseHttpRequest();
-        const parsedUrl = url.parse(request.url);
-        return [`${request.method} ${parsedUrl.path}`, parsedUrl.host || ''];
+        if (/^https?:\/\//i.test(request.url)) {
+            try {
+                const parsedUrl = new URL(request.url);
+                return [`${request.method} ${parsedUrl.pathname}${parsedUrl.search}`, parsedUrl.host];
+            } catch {
+                // fall through and show the URL as written
+            }
+        }
+        return [`${request.method} ${request.url}`, ''];
     }
 }

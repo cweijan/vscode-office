@@ -203,7 +203,7 @@ function convertImgPath(src, filename) {
     href = href.replace(/("|")/g, "")
       .replace(/\\/g, "/")
       .replace(/#/g, "%23")
-    let protocol = url.parse(href).protocol
+    let protocol = (href.match(/^[a-z0-9.+-]+:/i) || [])[0]?.toLowerCase()
     if (protocol === "file:" && href.indexOf("file:///") !== 0) {
       return href.replace(/^file:\/\//, "file:///")
     } else if (protocol === "file:") {
