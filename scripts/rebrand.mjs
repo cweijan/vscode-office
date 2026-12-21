@@ -44,6 +44,11 @@ const KEEP = [
 // if a merge brings any of that code back.
 const AD_CODE = /Database Client|database-client|Sponsor|openSponsor|sponsorBaseUrl/;
 
+// README.md names the original and its ads on purpose (credits, switching notes), so the
+// "Office Viewer" and ad checks skip it. The package.json description credits it too.
+const REPORT_SKIP = [/^README\.md$/];
+const CREDIT_LINE = /Based on Office Viewer by Weijan Chen/g;
+
 // Files to work on (paths as `git ls-files` prints them), and files to skip.
 const SCAN = [
     /^package\.json$/,
@@ -227,7 +232,8 @@ function main() {
         for (const m of text.matchAll(OLD_IN_TEXT)) {
             if (!KEEP.some((r) => r.test(m[0]))) left.push(`    ${f}:${lineOf(text, m.index)}  ${m[0]}`);
         }
-        const ov = text.match(/Office Viewer/g);
+        if (REPORT_SKIP.some((r) => r.test(f))) continue;
+        const ov = text.replace(CREDIT_LINE, '').match(/Office Viewer/g);
         if (ov) officeViewer.push(`${f} (${ov.length})`);
         if (AD_CODE.test(text)) ads.push(f);
     }

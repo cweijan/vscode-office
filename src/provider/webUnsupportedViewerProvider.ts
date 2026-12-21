@@ -10,7 +10,7 @@ const WEB_UNSUPPORTED_VIEW_TYPES = [
 ] as const;
 
 /**
- * Web-only: registers desktop-only custom editors and routes them to the Office Viewer
+ * Web-only: registers desktop-only custom editors and routes them to the
  * "web unsupported" screen (no extra package.json contribution).
  */
 export class WebUnsupportedViewerProvider implements vscode.CustomReadonlyEditorProvider {
