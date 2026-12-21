@@ -6,6 +6,10 @@
 	"license": "MIT",
 	"publisher": "zion",
 	"icon": "image/logo.png",
+	"galleryBanner": {
+		"color": "#051539",
+		"theme": "dark"
+	},
 	"engines": {
 		"vscode": "^1.64.0"
 	},
