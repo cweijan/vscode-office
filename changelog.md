@@ -1,5 +1,25 @@
 # Change log
 
+# 1.0.0 (not released yet)
+
+First release of Zion Docs, a fork of Office Viewer 4.2.3 by Weijan Chen.
+
+Markdown Editor:
+
+- Add text colour and background colour, from a palette or any custom colour.
+- Add underline, highlight, superscript, subscript, keyboard key and clear formatting.
+- Add callouts (Note, Tip, Important, Warning, Caution) and indent and outdent buttons.
+- Add an Insert menu: table of contents, footnote, math block, Mermaid diagram, collapsible section and today's date.
+- Draw PlantUML diagrams over HTTPS. The new `zion-docs.plantumlServer` setting lets you use your own server.
+
+Other changes from Office Viewer:
+
+- New name, icon and publisher (`zion.zion-docs`). All commands and settings now start with `zion-docs.`, so settings from Office Viewer don't carry over.
+- Remove the "Supported by Database Client" ads.
+- Remove telemetry: Zion Docs collects no usage data.
+
+The entries below are from Office Viewer.
+
 # 4.2.3 2026-10-26
 
 Markdown Editor:
