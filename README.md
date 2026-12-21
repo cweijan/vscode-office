@@ -86,14 +86,16 @@ You need [Node.js](https://nodejs.org/) 22 or later and [VS Code](https://code.v
 ```bash
 git clone https://github.com/anoj-thilina-perera/zion-docs.git
 cd zion-docs
-npm install
+npm ci
 ```
+
+`npm ci` installs the exact versions in `package-lock.json`. `.nvmrc` names the Node.js version, so `nvm use` picks it.
 
 - Desktop extension (all features): run `npm run dev`, then press `F5` in VS Code, or choose **Extension** in Run and Debug.
 - Web extension (Markdown, HTML and YAML in the browser): run `npm run dev:web`, then choose **Extension (Web)**.
 - Production build: `npm run build`. To package a `.vsix`: `npm run package`.
 
-After merging changes from Office Viewer, run `node scripts/rebrand.mjs`. It renames the original's IDs to `zion-docs.*` and warns if the ads came back.
+After merging changes from Office Viewer, run `node scripts/rebrand.mjs`. It renames the original's IDs to `zion-docs.*` and warns if the ads came back. If `package.json` changed, run `npm install` and commit the updated `package-lock.json`.
 
 ## Credits
 

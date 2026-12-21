@@ -32,3 +32,4 @@ eslint.config.mjs
 index.html
 .claude/**
 CLAUDE.md
+.nvmrc
