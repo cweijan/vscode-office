@@ -102,7 +102,7 @@ After merging changes from Office Viewer, run `node scripts/rebrand.mjs`. It ren
 Zion Docs is built on [Office Viewer](https://github.com/cweijan/vscode-office) by Weijan Chen, and on these projects:
 
 - PDF rendering: [mozilla/pdf.js](https://github.com/mozilla/pdf.js/)
-- DOCX rendering: [VolodymyrBaydalka/docxjs](https://github.com/VolodymyrBaydalka/docxjs)
+- DOCX rendering: [eigenpal/docx-editor](https://github.com/eigenpal/docx-editor)
 - PPTX rendering: [pptxviewjs](https://www.npmjs.com/package/pptxviewjs)
 - XLSX rendering:
   - [SheetJS/sheetjs](https://github.com/SheetJS/sheetjs): XLSX parsing
@@ -114,8 +114,10 @@ Zion Docs is built on [Office Viewer](https://github.com/cweijan/vscode-office) 
 - Java decompiler: [JetBrains/java-decompiler](https://github.com/JetBrains/intellij-community/tree/master/plugins/java-decompiler/engine)
 - HTTP: [REST Client](https://github.com/Huachao/vscode-restclient)
 - Markdown: [Vanessa219/vditor](https://github.com/Vanessa219/vditor)
-- Material Icon Theme: [PKief/vscode-material-icon-theme](https://github.com/PKief/vscode-material-icon-theme)
+- Material Icon Theme: [material-extensions/vscode-material-icon-theme](https://github.com/material-extensions/vscode-material-icon-theme)
+
+The full list, with each project's licence, is in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 ## Licence
 
-[MIT](LICENSE). Copyright Weijan Chen (Office Viewer) and Thilina Perera (Zion Docs).
+[MIT](LICENSE). Copyright Weijan Chen (Office Viewer) and Thilina Perera (Zion Docs). Code from other projects keeps its own licence: see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
