@@ -796,21 +796,6 @@
 						"description": "Enable custom variable references CodeLens in request file"
 					}
 				}
-			},
-			{
-				"title": "Telemetry",
-				"order": 99,
-				"properties": {
-					"vscode-office.enableTelemetry": {
-						"type": "boolean",
-						"default": true,
-						"tags": [
-							"telemetry",
-							"usesOnlineServices"
-						],
-						"markdownDescription": "Enable anonymous usage data collection to help improve Office Viewer. This respects VS Code global telemetry settings (`#telemetry.telemetryLevel#`)."
-					}
-				}
 			}
 		]
 	},
