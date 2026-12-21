@@ -130,6 +130,15 @@ export const toolbarEvent = (vditor: IVditor, actionBtn: Element, event: Event) 
             setRangeByWbr(vditor.wysiwyg.element, range);
             useHighlight = false;
             actionBtn.classList.remove("vditor-menu--current");
+        } else if (commandName === "mark") {
+            useHighlight = false;
+            actionBtn.classList.remove("vditor-menu--current");
+            const markElement = hasClosestByMatchTag(range.startContainer, "MARK");
+            if (markElement) {
+                range.insertNode(document.createElement("wbr"));
+                markElement.outerHTML = markElement.innerHTML;
+                setRangeByWbr(vditor.wysiwyg.element, range);
+            }
         } else {
             // bold, italic, strike
             useHighlight = false;
@@ -290,6 +299,24 @@ export const toolbarEvent = (vditor: IVditor, actionBtn: Element, event: Event) 
                     blockElement.insertAdjacentHTML("afterend", hrHTML);
                 }
                 setRangeByWbr(vditor.wysiwyg.element, range);
+            }
+        } else if (commandName === "mark") {
+            const startBlock = hasClosestBlock(range.startContainer);
+            if (startBlock && startBlock === hasClosestBlock(range.endContainer)) {
+                useHighlight = false;
+                actionBtn.classList.add("vditor-menu--current");
+                const markElement = document.createElement("mark");
+                if (range.toString() === "") {
+                    markElement.textContent = Constants.ZWSP;
+                    range.insertNode(markElement);
+                    range.setStart(markElement.firstChild, 1);
+                    range.collapse(true);
+                } else {
+                    markElement.appendChild(range.extractContents());
+                    range.insertNode(markElement);
+                    range.selectNodeContents(markElement);
+                }
+                setSelectionFocus(range);
             }
         } else {
             // bold, italic, strike

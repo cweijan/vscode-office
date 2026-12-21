@@ -156,6 +156,32 @@ export class Options {
             prefix: "~~",
             suffix: "~~",
         }, {
+            icon: getToolbarCodicon("underline"),
+            name: "underline",
+        }, {
+            icon: getToolbarCodicon("mark"),
+            name: "mark",
+            prefix: "==",
+            suffix: "==",
+        }, {
+            icon: getToolbarCodicon("text-color"),
+            name: "text-color",
+        }, {
+            icon: getToolbarCodicon("background-color"),
+            name: "background-color",
+        }, {
+            icon: getToolbarCodicon("text-style"),
+            name: "text-style",
+        }, {
+            icon: getToolbarCodicon("clear-format"),
+            name: "clear-format",
+        }, {
+            icon: getToolbarCodicon("callout"),
+            name: "callout",
+        }, {
+            icon: getToolbarCodicon("insert"),
+            name: "insert",
+        }, {
             hotkey: "⌘K",
             icon: getToolbarCodicon("link"),
             name: "link",

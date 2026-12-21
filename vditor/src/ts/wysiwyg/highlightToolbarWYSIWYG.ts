@@ -175,6 +175,10 @@ export const highlightToolbarWYSIWYG = (vditor: IVditor) => {
             setCurrentToolbar(vditor.toolbar.elements, ["strike"]);
         }
 
+        if (hasClosestByMatchTag(typeElement, "MARK")) {
+            setCurrentToolbar(vditor.toolbar.elements, ["mark"]);
+        }
+
         const aElement = hasClosestByMatchTag(typeElement, "A");
         if (aElement) {
             setCurrentToolbar(vditor.toolbar.elements, ["link"]);
@@ -194,6 +198,12 @@ export const highlightToolbarWYSIWYG = (vditor: IVditor) => {
                     "bold",
                     "italic",
                     "strike",
+                    "underline",
+                    "mark",
+                    "text-color",
+                    "background-color",
+                    "text-style",
+                    "clear-format",
                     "line",
                     "quote",
                     "list",
@@ -204,6 +214,8 @@ export const highlightToolbarWYSIWYG = (vditor: IVditor) => {
                     "upload",
                     "link",
                     "table",
+                    "callout",
+                    "insert",
                 ]);
                 setCurrentToolbar(vditor.toolbar.elements, ["code"]);
             } else {
@@ -212,6 +224,12 @@ export const highlightToolbarWYSIWYG = (vditor: IVditor) => {
                     "bold",
                     "italic",
                     "strike",
+                    "underline",
+                    "mark",
+                    "text-color",
+                    "background-color",
+                    "text-style",
+                    "clear-format",
                     "line",
                     "quote",
                     "list",
