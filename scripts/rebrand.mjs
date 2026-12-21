@@ -12,7 +12,8 @@
  *   node scripts/rebrand.mjs --check   change nothing; exit 1 if something still needs renaming
  *
  * It only reads files tracked by git in the folders listed in SCAN, keeps each file's
- * line endings, and is safe to run again: a second run changes nothing.
+ * line endings, and is safe to run again: a second run changes nothing. It also warns
+ * if a merge brought back the original's Database Client ads.
  */
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -38,6 +39,10 @@ const KEEP = [
     /^office\.legacyWebStorageCleared$/,                 // storage keys: private to each extension
     /^office\.gitHistory\.(fileSplitLayout|colorMode)$/,
 ];
+
+// This fork removed the original's "Supported by Database Client" ads. The report warns
+// if a merge brings any of that code back.
+const AD_CODE = /Database Client|database-client|Sponsor|openSponsor|sponsorBaseUrl/;
 
 // Files to work on (paths as `git ls-files` prints them), and files to skip.
 const SCAN = [
@@ -216,6 +221,7 @@ function main() {
 
     const left = [];
     const officeViewer = [];
+    const ads = [];
     for (const f of files) {
         const text = texts.get(f);
         for (const m of text.matchAll(OLD_IN_TEXT)) {
@@ -223,6 +229,7 @@ function main() {
         }
         const ov = text.match(/Office Viewer/g);
         if (ov) officeViewer.push(`${f} (${ov.length})`);
+        if (AD_CODE.test(text)) ads.push(f);
     }
     if (left.length) {
         console.log(`  Old-style names still there (check them by hand):`);
@@ -230,6 +237,7 @@ function main() {
         if (left.length > 40) console.log(`    ... and ${left.length - 40} more`);
     }
     if (officeViewer.length) console.log(`  "Office Viewer" still mentioned in: ${officeViewer.join(', ')}`);
+    if (ads.length) console.log(`  WARNING: Database Client ads (removed in this fork) found in: ${ads.join(', ')}`);
 
     if (CHECK && changed.length) process.exit(1);
 }
