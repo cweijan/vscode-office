@@ -1,9 +1,10 @@
 {
-	"name": "vscode-office",
-	"displayName": "Office Viewer",
-	"description": "View word, excel, powerpoint files and using WYSIWYG editor for markdown.",
-	"version": "4.2.3",
-	"publisher": "cweijan",
+	"name": "zion-docs",
+	"displayName": "Zion Docs",
+	"description": "View docx, xlsx, pptx, PDF and other files, and edit Markdown with a WYSIWYG editor and colour tools. Based on Office Viewer by Weijan Chen.",
+	"version": "1.0.0",
+	"license": "MIT",
+	"publisher": "zion",
 	"icon": "image/logo.png",
 	"engines": {
 		"vscode": "^1.64.0"
@@ -38,13 +39,12 @@
 		"Other"
 	],
 	"bugs": {
-		"url": "https://github.com/cweijan/vscode-office/issues",
-		"email": "cweijan@163.com"
+		"url": "https://github.com/anoj-thilina-perera/zion-docs/issues"
 	},
-	"homepage": "https://github.com/cweijan/vscode-office/blob/master/README.md",
+	"homepage": "https://github.com/anoj-thilina-perera/zion-docs#readme",
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/cweijan/vscode-office.git"
+		"url": "https://github.com/anoj-thilina-perera/zion-docs.git"
 	},
 	"activationEvents": [
 		"onStartupFinished"
