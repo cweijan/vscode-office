@@ -5,8 +5,8 @@ import * as vscode from 'vscode';
 
 /** Existing package.json viewTypes that are desktop-only; on web show the unsupported screen instead. */
 const WEB_UNSUPPORTED_VIEW_TYPES = [
-	'cweijan.archiveViewer',
-	'cweijan.classViewer',
+	'zion-docs.archiveViewer',
+	'zion-docs.classViewer',
 ] as const;
 
 /**

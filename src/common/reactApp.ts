@@ -33,7 +33,7 @@ export class ReactApp {
                 ...iconConfig,
                 sponsorBaseUrl,
                 language: vscode.env.language,
-                config: vscode.workspace.getConfiguration('vscode-office')
+                config: vscode.workspace.getConfiguration('zion-docs')
             }));
     }
 

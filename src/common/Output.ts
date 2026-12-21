@@ -9,7 +9,7 @@ export class Output {
 
     public static log(value: any, showLog = true) {
         if (this.outputChannel == null) {
-            this.outputChannel = vscode.window.createOutputChannel("Office Viewer");
+            this.outputChannel = vscode.window.createOutputChannel("Zion Docs");
         }
         if (showLog) this.outputChannel.show(true);
         this.outputChannel.appendLine(`${value}`);

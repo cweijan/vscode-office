@@ -40,7 +40,7 @@ Office Viewer 內建完整的 Git 歷史工作區，讓你無需離開 VS Code �
 }
 ```
 
-在編輯器中按右鍵，可將 Markdown 匯出為 PDF、DOCX 或 HTML。PDF 匯出依賴 Chromium，可透過 `vscode-office.chromiumPath` 設定瀏覽器路徑。
+在編輯器中按右鍵，可將 Markdown 匯出為 PDF、DOCX 或 HTML。PDF 匯出依賴 Chromium，可透過 `zion-docs.chromiumPath` 設定瀏覽器路徑。
 
 ![匯出 Markdown](image/README-CN/1685418034035.png)
 
