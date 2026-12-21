@@ -93,7 +93,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ### KaTeX
 
-Files: `vditor/src/js/katex/`, KaTeX 0.16.47 with its mhchem extension. Source: [KaTeX/KaTeX](https://github.com/KaTeX/KaTeX). Licence: MIT.
+Files: `vditor/src/js/katex/`, KaTeX 0.19.1 with its mhchem extension. Source: [KaTeX/KaTeX](https://github.com/KaTeX/KaTeX). Licence: MIT.
 
 ```text
 Copyright (c) 2013-2020 Khan Academy and other contributors
@@ -108,13 +108,13 @@ Copyright (c) 2015-2018 Martin Hensel
 
 ### Mermaid
 
-Files: `vditor/src/js/mermaid/mermaid.min.js`, Mermaid 11.15.0. Source: [mermaid-js/mermaid](https://github.com/mermaid-js/mermaid). Licence: MIT.
+Files: `vditor/src/js/mermaid/mermaid.min.js`, Mermaid 13.0.0. Source: [mermaid-js/mermaid](https://github.com/mermaid-js/mermaid). Licence: MIT.
 
 ```text
 Copyright (c) 2014 - 2022 Knut Sveidqvist
 ```
 
-The file bundles Mermaid's own dependencies. The npm package `mermaid` depends on the same projects, so their licences are in Part 2.
+The file bundles code from other projects. Its opening comment, kept in the shipped file, holds Mermaid's notices and licence texts for that code (d3-sankey, d3-array, d3-shape, d3-hierarchy, d3-format, venn.js, fmin, @braintree/sanitize-url and mermaid-ascii).
 
 ### plantuml-encoder
 

@@ -173,12 +173,12 @@ async function replaceDynamicContentWithImages(data, config = {}, exportFilePath
 
 async function waitForMermaid(page) {
     try {
-        const hasMermaid = await page.evaluate(() => document.querySelectorAll('.mermaid').length > 0)
+        const hasMermaid = await page.evaluate(() => document.querySelectorAll('div.mermaid').length > 0)
         if (!hasMermaid) {
             return
         }
         await page.waitForFunction(() => {
-            const elements = Array.from(document.querySelectorAll('.mermaid'))
+            const elements = Array.from(document.querySelectorAll('div.mermaid'))
             return elements.length === 0 || elements.every(element => element.querySelector('svg') || element.getAttribute('data-processed') === 'true')
         }, { timeout: 10000 })
     } catch (error) {
@@ -189,7 +189,7 @@ async function waitForMermaid(page) {
 async function replaceMermaidWithImages(page) {
     try {
         const handles = await page.evaluateHandle(() => {
-            const diagrams = Array.from(document.querySelectorAll('.mermaid'))
+            const diagrams = Array.from(document.querySelectorAll('div.mermaid'))
                 .filter(element => element.querySelector('svg'))
             diagrams.forEach((element, index) => {
                 element.setAttribute('data-vscode-office-mermaid-id', String(index))
