@@ -1,6 +1,6 @@
 # Change log
 
-# 1.0.0 (not released yet)
+# 1.0.0 2026-12-22
 
 First release of Zion Docs, a fork of Office Viewer 4.2.3 by Weijan Chen.
 
