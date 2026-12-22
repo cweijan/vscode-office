@@ -1,5 +1,13 @@
 # Change log
 
+# 1.0.3 2026-12-22
+
+- New Marketplace page, written for everyone: what Zion Docs does in plain words, with
+  screenshots of Word, Excel, PowerPoint, PDF and Markdown files. Developer instructions
+  moved to CONTRIBUTING.md.
+- The extension is now listed as "Zion Docs – Office, PDF & Markdown Viewer", with search
+  keywords such as office, word, excel, powerpoint and pdf, so it is easier to find.
+
 # 1.0.2 2026-12-22
 
 - Markdown Editor: saving no longer rewrites lines you did not edit. Before, the editor

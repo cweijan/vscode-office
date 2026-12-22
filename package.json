@@ -1,8 +1,8 @@
 {
 	"name": "zion-docs",
-	"displayName": "Zion Docs",
+	"displayName": "Zion Docs – Office, PDF & Markdown Viewer",
 	"description": "Open Word, Excel, PowerPoint and PDF files in VS Code, and write Markdown like in a word processor. Based on Office Viewer by Weijan Chen.",
-	"version": "1.0.2",
+	"version": "1.0.3",
 	"license": "MIT",
 	"publisher": "zion-tech",
 	"icon": "image/logo.png",
