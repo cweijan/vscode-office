@@ -1,6 +1,6 @@
 # Change log
 
-# Next version (not released yet)
+# 1.0.2 2026-12-22
 
 - Markdown Editor: saving no longer rewrites lines you did not edit. Before, the editor
   reformatted the whole file on save (`- [x]` became `- [X]`, tables were padded, blank
