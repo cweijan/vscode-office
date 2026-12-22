@@ -86,21 +86,23 @@ You need [Node.js](https://nodejs.org/) 22 or later and [VS Code](https://code.v
 ```bash
 git clone https://github.com/anoj-thilina-perera/zion-docs.git
 cd zion-docs
-npm install
+npm ci
 ```
+
+`npm ci` installs the exact versions in `package-lock.json`. `.nvmrc` names the Node.js version, so `nvm use` picks it.
 
 - Desktop extension (all features): run `npm run dev`, then press `F5` in VS Code, or choose **Extension** in Run and Debug.
 - Web extension (Markdown, HTML and YAML in the browser): run `npm run dev:web`, then choose **Extension (Web)**.
 - Production build: `npm run build`. To package a `.vsix`: `npm run package`.
 
-After merging changes from Office Viewer, run `node scripts/rebrand.mjs`. It renames the original's IDs to `zion-docs.*` and warns if the ads came back.
+After merging changes from Office Viewer, run `node scripts/rebrand.mjs`. It renames the original's IDs to `zion-docs.*` and warns if the ads or the GPL-licensed nginx grammar came back. If `package.json` changed, run `npm install` and commit the updated `package-lock.json`.
 
 ## Credits
 
 Zion Docs is built on [Office Viewer](https://github.com/cweijan/vscode-office) by Weijan Chen, and on these projects:
 
 - PDF rendering: [mozilla/pdf.js](https://github.com/mozilla/pdf.js/)
-- DOCX rendering: [VolodymyrBaydalka/docxjs](https://github.com/VolodymyrBaydalka/docxjs)
+- DOCX rendering: [eigenpal/docx-editor](https://github.com/eigenpal/docx-editor)
 - PPTX rendering: [pptxviewjs](https://www.npmjs.com/package/pptxviewjs)
 - XLSX rendering:
   - [SheetJS/sheetjs](https://github.com/SheetJS/sheetjs): XLSX parsing
@@ -112,8 +114,10 @@ Zion Docs is built on [Office Viewer](https://github.com/cweijan/vscode-office) 
 - Java decompiler: [JetBrains/java-decompiler](https://github.com/JetBrains/intellij-community/tree/master/plugins/java-decompiler/engine)
 - HTTP: [REST Client](https://github.com/Huachao/vscode-restclient)
 - Markdown: [Vanessa219/vditor](https://github.com/Vanessa219/vditor)
-- Material Icon Theme: [PKief/vscode-material-icon-theme](https://github.com/PKief/vscode-material-icon-theme)
+- Material Icon Theme: [material-extensions/vscode-material-icon-theme](https://github.com/material-extensions/vscode-material-icon-theme)
+
+The full list, with each project's licence, is in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 ## Licence
 
-[MIT](LICENSE). Copyright Weijan Chen (Office Viewer) and Thilina Perera (Zion Docs).
+[MIT](LICENSE). Copyright Weijan Chen (Office Viewer) and Thilina Perera (Zion Docs). Code from other projects keeps its own licence: see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

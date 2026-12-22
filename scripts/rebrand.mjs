@@ -16,7 +16,7 @@
  * if a merge brought back the original's Database Client ads.
  */
 import { execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -43,6 +43,10 @@ const KEEP = [
 // This fork removed the original's "Supported by Database Client" ads. The report warns
 // if a merge brings any of that code back.
 const AD_CODE = /Database Client|database-client|Sponsor|openSponsor|sponsorBaseUrl/;
+
+// This fork also removed the nginx grammar, which is GPL-3.0 (from vscode-nginx-conf-hint).
+// The report warns if a merge brings it back.
+const GPL_GRAMMAR = 'syntaxes/nginx.tmLanguage';
 
 // README.md names the original and its ads on purpose (credits, switching notes), so the
 // "Office Viewer" and ad checks skip it. The package.json description credits it too.
@@ -244,6 +248,9 @@ function main() {
     }
     if (officeViewer.length) console.log(`  "Office Viewer" still mentioned in: ${officeViewer.join(', ')}`);
     if (ads.length) console.log(`  WARNING: Database Client ads (removed in this fork) found in: ${ads.join(', ')}`);
+    if (existsSync(join(ROOT, GPL_GRAMMAR)) || /"(?:id|language)":\s*"nginx"/.test(texts.get('package.json') ?? '')) {
+        console.log(`  WARNING: the GPL-3.0 nginx grammar (removed in this fork) is back. Delete ${GPL_GRAMMAR}, syntaxes/nginx.configuration.json and their package.json entries.`);
+    }
 
     if (CHECK && changed.length) process.exit(1);
 }

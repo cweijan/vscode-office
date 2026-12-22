@@ -25,5 +25,11 @@ yarn.lock
 pnpm-lock.yaml
 pnpm-workspace.yaml
 !package.nls*.json
-RELEASE-CHECKLIST.md
 scripts/**
+docs/**
+.github/**
+eslint.config.mjs
+index.html
+.claude/**
+CLAUDE.md
+.nvmrc

@@ -11,7 +11,8 @@
 		"theme": "dark"
 	},
 	"engines": {
-		"vscode": "^1.64.0"
+		"vscode": "^1.64.0",
+		"node": ">=22"
 	},
 	"keywords": [
 		"pdf",
@@ -78,26 +79,6 @@
 		],
 		"languages": [
 			{
-				"id": "nginx",
-				"aliases": [
-					"NGINX Conf",
-					"NGINX",
-					"nginx"
-				],
-				"extensions": [
-					".conf",
-					".conf.default",
-					".conf.template",
-					"mime.types",
-					"fastcgi_params",
-					"scgi_params",
-					"uwsgi_params",
-					"nginx.conf",
-					".nginx"
-				],
-				"configuration": "./syntaxes/nginx.configuration.json"
-			},
-			{
 				"id": "kotlin",
 				"aliases": [
 					"Kotlin"
@@ -163,14 +144,6 @@
 			}
 		],
 		"grammars": [
-			{
-				"language": "nginx",
-				"scopeName": "source.nginx",
-				"path": "./syntaxes/nginx.tmLanguage",
-				"embeddedLanguages": {
-					"meta.embedded.block.lua": "lua"
-				}
-			},
 			{
 				"language": "kotlin",
 				"scopeName": "source.kotlin",
@@ -829,6 +802,7 @@
 		"@typescript-eslint/eslint-plugin": "^8.62.1",
 		"@typescript-eslint/parser": "^8.62.1",
 		"@vitejs/plugin-react": "^6.0.2",
+		"@vscode/vsce": "^4.1.1",
 		"chokidar": "^5.0.0",
 		"cross-env": "^10.1.0",
 		"esbuild": "^0.28.1",
@@ -842,6 +816,7 @@
 		"globals": "^17.7.0",
 		"less": "^4.2.0",
 		"node-unrar-js": "^2.0.2",
+		"ovsx": "^1.5.0",
 		"vite": "^8.0.16",
 		"vite-plugin-static-copy": "^4.1.1"
 	},
