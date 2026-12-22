@@ -95,7 +95,7 @@ npm ci
 - Web extension (Markdown, HTML and YAML in the browser): run `npm run dev:web`, then choose **Extension (Web)**.
 - Production build: `npm run build`. To package a `.vsix`: `npm run package`.
 
-After merging changes from Office Viewer, run `node scripts/rebrand.mjs`. It renames the original's IDs to `zion-docs.*` and warns if the ads or the GPL-licensed nginx grammar came back. If `package.json` changed, run `npm install` and commit the updated `package-lock.json`.
+To bring in a new Office Viewer release, run `node scripts/sync-upstream.mjs` to list releases not merged yet, then `node scripts/sync-upstream.mjs merge`. It needs a git remote called `upstream` pointing at the original. After the merge it runs `scripts/rebrand.mjs`, which renames the original's IDs to `zion-docs.*` and warns if the ads or the GPL-licensed nginx grammar came back. It also runs `npm install` if dependencies changed, regenerates the third-party notices, and builds and tests. If there are conflicts, fix them, then run `node scripts/sync-upstream.mjs continue`. It never commits, so review the result first.
 
 ## Credits
 
