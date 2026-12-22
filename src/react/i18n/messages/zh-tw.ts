@@ -29,7 +29,7 @@ export default {
         name: '名稱',
         modified: '修改時間',
         size: '大小',
-        origin: '原始大小',
+        packed: '壓縮後',
         deleteConfirm: '確定刪除？',
         deleteFile: '刪除檔案',
         emptyFolder: '此資料夾為空',

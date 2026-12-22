@@ -29,7 +29,7 @@ export default {
         name: 'Имя',
         modified: 'Изменён',
         size: 'Размер',
-        origin: 'Исходный',
+        packed: 'Сжатый',
         deleteConfirm: 'Удалить?',
         deleteFile: 'Удалить файл',
         emptyFolder: 'Эта папка пуста',

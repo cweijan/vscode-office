@@ -29,7 +29,7 @@ export default {
         name: 'Name',
         modified: 'Geändert',
         size: 'Größe',
-        origin: 'Original',
+        packed: 'Gepackt',
         deleteConfirm: 'Löschen?',
         deleteFile: 'Datei löschen',
         emptyFolder: 'Dieser Ordner ist leer',

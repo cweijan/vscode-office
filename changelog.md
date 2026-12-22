@@ -6,6 +6,9 @@
   reformatted the whole file on save (`- [x]` became `- [X]`, tables were padded, blank
   lines gained spaces). Now only the lines you changed are written; a table or list you
   edit inside still gets the editor's formatting for that block.
+- Archive viewer: the "Size" column now shows each file's real size, and a new "Packed"
+  column shows the compressed size. 7z, tar and rar archives show sizes as "234k" like
+  zip does, and folders show the total of their contents.
 
 # 1.0.1 2026-12-22
 
