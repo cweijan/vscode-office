@@ -33,8 +33,9 @@ export async function handleSevenZip(uri: Uri, handler: Handler) {
         handler.emit('init');
     });
 
-    handler.on('init', async () => {
+    const load = async () => {
         const stat = await workspace.fs.stat(uri);
+        const hadPassword = archivePassword !== undefined;
 
         try {
             const { entries, encrypted } = await listSevenZipEntries(uri.fsPath, archivePassword, filenameEncoding);
@@ -103,11 +104,19 @@ export async function handleSevenZip(uri: Uri, handler: Handler) {
         } catch (err) {
             Output.debug(err);
             if (isSevenZipPasswordError(err)) {
-                window.showErrorMessage(archivePassword ? i18n('ext.compress.wrongPassword') : i18n('ext.compress.passwordProtected'));
+                archivePassword = undefined;
+                handler.emit('listPasswordRequired', { wrong: hadPassword });
             } else {
                 window.showErrorMessage((err as Error).message);
             }
         }
+    };
+
+    handler.on('init', () => load());
+
+    handler.on('listPassword', (password?: string) => {
+        archivePassword = password?.trim() || undefined;
+        return load();
     });
 }
 
@@ -223,12 +232,23 @@ async function runSevenZipCommand(cwd: string, args: string[], encoding?: string
     module.FS.mount(module.NODEFS, { root: hostRoot }, mountRoot);
     module.FS.chdir(mountedCwd);
 
+    const fail = (fallback: string) => {
+        const output = [stderrBytes, stdoutBytes]
+            .map(bytes => decodeSevenZipOutput(bytes, encoding).trim())
+            .filter(Boolean)
+            .join('\n');
+        return new Error(output || fallback);
+    };
+
+    let exitCode: unknown;
     try {
-        module.callMain(args);
+        exitCode = module.callMain(args);
     } catch (err) {
-        const stderr = decodeSevenZipOutput(stderrBytes, encoding);
-        const stdout = decodeSevenZipOutput(stdoutBytes, encoding);
-        throw new Error(stderr.trim() || stdout.trim() || (err as Error).message);
+        throw fail((err as Error).message);
+    }
+    // 7-Zip returns 2 or more for fatal errors (such as a wrong password) instead of throwing.
+    if (typeof exitCode === 'number' && exitCode >= 2) {
+        throw fail(`7-Zip exited with code ${exitCode}`);
     }
 
     return decodeSevenZipOutput(stdoutBytes, encoding);

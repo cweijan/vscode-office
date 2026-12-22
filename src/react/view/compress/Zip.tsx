@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { App } from 'antd';
 import { handler, loadDarkMode, applyDarkMode } from '../../util/vscode';
 import { $t } from '../../i18n/i18nConfig';
@@ -12,7 +12,7 @@ import ExtractToast, { ExtractToastMessage } from './components/ExtractToast';
 import './Zip.less';
 import { CompressInfo, FileInfo, JarInfo } from './zipTypes';
 
-type PasswordAction = { label: string; run: (password?: string) => void };
+type PasswordAction = { label: string; run: (password?: string) => void; onCancel?: () => void };
 
 const NARROW_WIDTH_BREAKPOINT = 640;
 
@@ -32,6 +32,7 @@ function ZipViewer() {
     const [extension, setExtension] = useState('')
     const [encrypted, setEncrypted] = useState(false)
     const [archivePassword, setArchivePassword] = useState<string>()
+    const listPasswordRef = useRef<string | undefined>(undefined)
     const [passwordAction, setPasswordAction] = useState<PasswordAction | null>(null)
     const [passwordError, setPasswordError] = useState('')
     const [tableItems, setTableItems] = useState([] as FileInfo[])
@@ -113,8 +114,8 @@ function ZipViewer() {
         })
         .on('extension', (extension: string) => {
             setExtension(extension)
-            setEncrypted(false)
-            setArchivePassword(undefined)
+            // Handlers send 'encrypted' before 'extension', so don't reset it here.
+            setArchivePassword(listPasswordRef.current)
             if (extension !== 'jar') {
                 setJarInfo(null)
             }
@@ -122,7 +123,21 @@ function ZipViewer() {
         .on('encrypted', (value: boolean) => {
             setEncrypted(value)
         })
+        .on('listPasswordRequired', (payload?: { wrong?: boolean }) => {
+            listPasswordRef.current = undefined
+            setArchivePassword(undefined)
+            setPasswordError(payload?.wrong ? $t('compress.wrongPassword') : '')
+            setPasswordAction({
+                label: 'open the archive',
+                run: (password) => {
+                    listPasswordRef.current = password
+                    handler.emit('listPassword', password)
+                },
+                onCancel: () => setLoaded(true),
+            })
+        })
         .on('passwordError', () => {
+            listPasswordRef.current = undefined
             setArchivePassword(undefined)
             setPasswordError($t('compress.wrongPassword'))
         })
@@ -186,8 +201,10 @@ function ZipViewer() {
                 action={passwordAction?.label ?? ''}
                 error={passwordError}
                 onCancel={() => {
+                    const action = passwordAction
                     setPasswordAction(null)
                     setPasswordError('')
+                    action?.onCancel?.()
                 }}
                 onSubmit={(password) => {
                     const trimmed = password.trim()
