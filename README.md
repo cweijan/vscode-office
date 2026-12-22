@@ -19,6 +19,8 @@ Zion Docs is a fork of [Office Viewer](https://github.com/cweijan/vscode-office)
 - Java: `.class` (decompiled)
 - Archives: `.zip`, `.jar`, `.vsix`, `.rar`, `.7z`, `.tar`, `.tar.gz`, `.tgz`, `.apk`
 
+![A spreadsheet open in Zion Docs, with the formula bar showing =SUM(D2:D6)](image/README/spreadsheet-viewer.png)
+
 ## What Zion Docs adds
 
 Compared with Office Viewer 4.2.3:
@@ -33,6 +35,8 @@ Compared with Office Viewer 4.2.3:
 - **No telemetry.** Zion Docs does not collect usage data.
 
 Markdown has no syntax for colours, so they are saved as small HTML tags, for example `<span style="color: #e03e2d">text</span>`.
+
+![The Markdown editor with the text colour palette open, above callouts, a task list and a table with coloured cells](image/README/markdown-colour-tools.png)
 
 ## Markdown editor
 
@@ -65,6 +69,8 @@ Keyboard shortcuts are listed in [shortcut.md](shortcut.md). In addition:
 ## Git History
 
 Browse a repository's history without leaving VS Code. Open it from the Source Control view, the editor title bar, or the right-click menu in the editor or the Explorer.
+
+![Git History showing a branch graph, a merged feature branch and a version tag](image/README/git-history.png)
 
 ## Other features
 
