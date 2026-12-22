@@ -118,6 +118,9 @@ handler.on("open", async (md) => {
       },
     },
     after() {
+      // Tell the extension how the editor serialises the file it was given, so saving can
+      // keep the lines the user did not touch exactly as they are in the file.
+      handler.emit('markdownBaseline', { source: content, value: getMarkdownValue() });
       bindLinkErrors(handler, editor);
       const { viewerSettings } = md;
       observeWorkspaceAbsoluteImages(document.getElementById('vditor'), workspaceBaseUrl);
@@ -154,11 +157,11 @@ handler.on("open", async (md) => {
         if (document.querySelector("[data-type='yaml-front-matter'].vditor-code-block--cm .cm-editor.cm-focused")) {
           return;
         }
-        if (getMarkdownValue() === content) {
-          return;
+        if (getMarkdownValue() !== content) {
+          editor.setValue(content);
+          editor.markSaved();
         }
-        editor.setValue(content);
-        editor.markSaved();
+        handler.emit('markdownBaseline', { source: content, value: getMarkdownValue() });
       })
       handler.on("insertImageMarkdown", (markdown) => {
         editor.insertMarkdown(markdown);

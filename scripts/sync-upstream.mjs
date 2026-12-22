@@ -70,7 +70,7 @@ function afterMerge() {
     if (before !== after) run('npm', ['install', '--no-audit', '--no-fund']);
     run('node', ['scripts/third-party-notices.mjs']);
     run('npm', ['run', 'build']);
-    run('node', ['--test', 'test/markdown/documentSync.test.mjs']);
+    run('node', ['--test', 'test/markdown/documentSync.test.mjs', 'test/markdown/preserveFormatting.test.mjs']);
     git('add', '-u'); // only files git already tracks; never stray .vsix builds
     const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
     console.log(`

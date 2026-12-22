@@ -23,6 +23,7 @@ import { ViewerSettingsService } from '@/service/viewerSettingsService';
 import { fileTypeFromPath } from '@/service/officeViewType';
 import { parseWebviewResourceUri } from '@/common/webviewUri';
 import { MarkdownDocumentSync } from '@/service/markdown/documentSync';
+import { preserveUntouchedLines } from '@/service/markdown/preserveFormatting';
 import { openLinkedFile } from '@/service/markdown/linkedFile';
 
 function getRuntimePlatform(): string {
@@ -175,6 +176,18 @@ export class MarkdownEditorProvider implements vscode.CustomTextEditorProvider {
         });
 
         const documentSync = new MarkdownDocumentSync(nextContent => this.updateTextDocument(document, nextContent));
+        // The file's text paired with the editor's serialisation of it. Lets a save keep the
+        // lines the user did not touch as they are, instead of Lute's reformatted version.
+        const normalize = (text: string) => text.replace(/\r/g, '');
+        let baseline: { original: string; editor?: string } = { original: normalize(content) };
+        const toDocumentText = (editorText: string) => {
+            const edited = normalize(editorText);
+            const text = baseline.editor === undefined
+                ? edited
+                : preserveUntouchedLines(baseline.original, baseline.editor, edited);
+            baseline = { original: text, editor: edited };
+            return text;
+        };
         let documentSyncTimer: ReturnType<typeof setTimeout> | undefined;
         let pendingDocumentSync: string | undefined;
         const flushDocumentSync = async () => {
@@ -189,7 +202,8 @@ export class MarkdownEditorProvider implements vscode.CustomTextEditorProvider {
             pendingDocumentSync = undefined;
             await documentSync.update(nextContent);
         };
-        const scheduleDocumentSync = (newContent: string) => {
+        const scheduleDocumentSync = (editorText: string) => {
+            const newContent = toDocumentText(editorText);
             pendingDocumentSync = newContent;
             content = newContent;
             this.updateCount(content);
@@ -226,6 +240,7 @@ export class MarkdownEditorProvider implements vscode.CustomTextEditorProvider {
             // Echoing it back would replace the editor DOM and reset the cursor.
             if (documentSync.isWriteback(updatedText) || content == updatedText) return;
             content = updatedText;
+            baseline = { original: updatedText };
             this.updateCount(content)
             handler.emit("update", updatedText)
         }).on("command", (command) => {
@@ -300,9 +315,15 @@ export class MarkdownEditorProvider implements vscode.CustomTextEditorProvider {
             if (vscode.env.uiKind !== vscode.UIKind.Web) {
                 vscode.commands.executeCommand('revealFileInOS', uri);
             }
+        }).on("markdownBaseline", ({ source, value }: { source: string; value: string }) => {
+            // Ignore it if the document has moved on since the webview loaded `source`.
+            if (normalize(source) === baseline.original && baseline.editor === undefined) {
+                baseline = { original: baseline.original, editor: normalize(value) };
+            }
         }).on("save", (newContent) => {
             scheduleDocumentSync(newContent);
-        }).on("doSave", async (saveContent) => {
+        }).on("doSave", async (editorText) => {
+            const saveContent = toDocumentText(editorText);
             pendingDocumentSync = saveContent;
             content = saveContent;
             await flushDocumentSync();

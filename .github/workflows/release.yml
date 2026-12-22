@@ -46,7 +46,7 @@ jobs:
           node scripts/rebrand.mjs --check
           node scripts/third-party-notices.mjs --check
       - name: Unit tests
-        run: node --test test/markdown/documentSync.test.mjs
+        run: node --test test/markdown/documentSync.test.mjs test/markdown/preserveFormatting.test.mjs
       - name: Build and package
         run: npm run package
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

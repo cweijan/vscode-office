@@ -1,5 +1,12 @@
 # Change log
 
+# Next version (not released yet)
+
+- Markdown Editor: saving no longer rewrites lines you did not edit. Before, the editor
+  reformatted the whole file on save (`- [x]` became `- [X]`, tables were padded, blank
+  lines gained spaces). Now only the lines you changed are written; a table or list you
+  edit inside still gets the editor's formatting for that block.
+
 # 1.0.1 2026-12-22
 
 - New icon: a folded-paper Z in cream, navy and orange.
