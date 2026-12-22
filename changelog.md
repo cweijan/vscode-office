@@ -9,6 +9,9 @@
 - Archive viewer: the "Size" column now shows each file's real size, and a new "Packed"
   column shows the compressed size. 7z, tar and rar archives show sizes as "234k" like
   zip does, and folders show the total of their contents.
+- Font viewer: fonts with tens of thousands of glyphs open in seconds instead of half a
+  minute. Glyphs are drawn as they scroll into view, clicking a glyph no longer redraws
+  the whole list, and searching for text like "(" no longer breaks the view.
 
 # 1.0.1 2026-12-22
 
