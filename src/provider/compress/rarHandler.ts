@@ -18,72 +18,95 @@ export async function handleRar(uri: Uri, handler: Handler) {
     const decompressPath = handlerCommonDecompress(uri, handler);
     let archivePassword: string | undefined;
 
-    handler.on('init', async () => {
-        const data = (await workspace.fs.readFile(uri)) as Buffer;
-        const extractor = await createExtractorFromData({
-            data: new Uint8Array(data).buffer as ArrayBuffer,
-            password: archivePassword,
-        });
-        const list = extractor.getFileList();
-        const headers = [...list.fileHeaders];
-        const encrypted = list.arcHeader.flags.headerEncrypted
-            || headers.some(h => h.flags.encrypted);
+    const load = async () => {
+        const hadPassword = archivePassword !== undefined;
+        try {
+            const data = (await workspace.fs.readFile(uri)) as Buffer;
+            const extractor = await createExtractorFromData({
+                data: new Uint8Array(data).buffer as ArrayBuffer,
+                password: archivePassword,
+            });
+            const list = extractor.getFileList();
+            const headers = [...list.fileHeaders];
+            const encrypted = list.arcHeader.flags.headerEncrypted
+                || headers.some(h => h.flags.encrypted);
 
-        const { files, folderMap, filePaths } = buildFileTree(headers.map((fileHeader) => ({
-            path: fileHeader.name,
-            fileSize: fileHeader.unpSize,
-            compressedSize: fileHeader.packSize,
-            isDirectory: fileHeader.flags.directory,
-        })));
+            const { files, folderMap, filePaths } = buildFileTree(headers.map((fileHeader) => ({
+                path: fileHeader.name,
+                fileSize: fileHeader.unpSize,
+                compressedSize: fileHeader.packSize,
+                isDirectory: fileHeader.flags.directory,
+            })));
 
-        handler.emit('encrypted', encrypted);
-        handler.emit('size', prettyBytes(data.length));
-        handler.emit('extension', 'rar');
-        handler.emit('data', {
-            files,
-            folderMap,
-            fileName: basename(uri.fsPath)
-        });
+            handler.emit('encrypted', encrypted);
+            handler.emit('size', prettyBytes(data.length));
+            handler.emit('extension', 'rar');
+            handler.emit('data', {
+                files,
+                folderMap,
+                fileName: basename(uri.fsPath)
+            });
 
-        handler.on('openPath', async (payload) => {
-            const entry = payload?.entry ?? payload;
-            const { entryName, isDirectory } = entry;
-            archivePassword = applyPassword(archivePassword, payload?.password);
+            handler.on('openPath', async (payload) => {
+                const entry = payload?.entry ?? payload;
+                const { entryName, isDirectory } = entry;
+                archivePassword = applyPassword(archivePassword, payload?.password);
 
-            if (isDirectory) {
-                handler.emit('openDir', entryName);
+                if (isDirectory) {
+                    handler.emit('openDir', entryName);
+                    return;
+                }
+                if (encrypted && !archivePassword) return;
+
+                await commands.executeCommand('workbench.action.keepEditor');
+                const tempPath = resolveContainedPath(decompressPath, entryName);
+                const success = await extractFiles(extractor, decompressPath, [entryName], archivePassword);
+                if (success) {
+                    commands.executeCommand('vscode.open', Uri.file(tempPath));
+                } else if (archivePassword && encrypted) {
+                    archivePassword = undefined;
+                    handler.emit('passwordError');
+                }
+            }).on('autoExtract', async (inputPassword?: string) => {
+                archivePassword = applyPassword(archivePassword, inputPassword);
+                if (encrypted && !archivePassword) return;
+
+                window.showInformationMessage(i18n('ext.compress.startExtract'));
+                const plan = planExtractTarget(uri.fsPath, files.length);
+                if (plan.createSubfolder) {
+                    mkdirSync(plan.targetDir, { recursive: true });
+                }
+                const success = await extractFiles(extractor, plan.targetDir, filePaths, archivePassword);
+                if (success) {
+                    window.showInformationMessage(i18n('ext.compress.extractSuccess'));
+                    await revealExtractResult(plan, filePaths);
+                } else if (archivePassword && encrypted) {
+                    archivePassword = undefined;
+                    handler.emit('passwordError');
+                }
+            });
+        } catch (err) {
+            if (isRarPasswordError(err, hadPassword)) {
+                archivePassword = undefined;
+                handler.emit('listPasswordRequired', { wrong: hadPassword });
                 return;
             }
-            if (encrypted && !archivePassword) return;
+            throw err;
+        }
+    };
 
-            await commands.executeCommand('workbench.action.keepEditor');
-            const tempPath = resolveContainedPath(decompressPath, entryName);
-            const success = await extractFiles(extractor, decompressPath, [entryName], archivePassword);
-            if (success) {
-                commands.executeCommand('vscode.open', Uri.file(tempPath));
-            } else if (archivePassword && encrypted) {
-                archivePassword = undefined;
-                handler.emit('passwordError');
-            }
-        }).on('autoExtract', async (inputPassword?: string) => {
-            archivePassword = applyPassword(archivePassword, inputPassword);
-            if (encrypted && !archivePassword) return;
+    handler.on('init', () => load());
 
-            window.showInformationMessage(i18n('ext.compress.startExtract'));
-            const plan = planExtractTarget(uri.fsPath, files.length);
-            if (plan.createSubfolder) {
-                mkdirSync(plan.targetDir, { recursive: true });
-            }
-            const success = await extractFiles(extractor, plan.targetDir, filePaths, archivePassword);
-            if (success) {
-                window.showInformationMessage(i18n('ext.compress.extractSuccess'));
-                await revealExtractResult(plan, filePaths);
-            } else if (archivePassword && encrypted) {
-                archivePassword = undefined;
-                handler.emit('passwordError');
-            }
-        });
+    handler.on('listPassword', (password?: string) => {
+        archivePassword = password?.trim() || undefined;
+        return load();
     });
+}
+
+function isRarPasswordError(err: unknown, hadPassword: boolean) {
+    if (!(err instanceof UnrarError)) return false;
+    if (err.reason === 'ERAR_MISSING_PASSWORD' || err.reason === 'ERAR_BAD_PASSWORD') return true;
+    return hadPassword && (err.reason === 'ERAR_BAD_DATA' || err.reason === 'ERAR_BAD_ARCHIVE');
 }
 
 async function extractFiles(
@@ -102,7 +125,8 @@ async function extractFiles(
         return true;
     } catch (err) {
         Output.debug(err);
-        if (err instanceof UnrarError && err.reason === 'ERAR_BAD_PASSWORD') {
+        // RAR4 file encryption has no password check, so a wrong password shows up as bad data.
+        if (err instanceof UnrarError && (err.reason === 'ERAR_BAD_PASSWORD' || (password && err.reason === 'ERAR_BAD_DATA'))) {
             window.showErrorMessage(i18n('ext.compress.wrongPassword'));
         } else {
             window.showErrorMessage((err as Error).message);

@@ -1,5 +1,29 @@
 # Change log
 
+# 1.0.2 2026-12-22
+
+- Markdown Editor: saving no longer rewrites lines you did not edit. Before, the editor
+  reformatted the whole file on save (`- [x]` became `- [X]`, tables were padded, blank
+  lines gained spaces). Now only the lines you changed are written; a table or list you
+  edit inside still gets the editor's formatting for that block.
+- Archive viewer: the "Size" column now shows each file's real size, and a new "Packed"
+  column shows the compressed size. 7z, tar and rar archives show sizes as "234k" like
+  zip does, and folders show the total of their contents.
+- Font viewer: fonts with tens of thousands of glyphs open in seconds instead of half a
+  minute. Glyphs are drawn as they scroll into view, clicking a glyph no longer redraws
+  the whole list, and searching for text like "(" no longer breaks the view.
+- `.pjpeg` and `.pjp` images open in the image viewer. Before, they opened as a binary
+  file in the text editor, because VS Code's own image preview does not know them.
+- Archive viewer: password-protected rar and 7z archives work. Archives with an
+  encrypted file list now ask for the password when they open, instead of showing an
+  error and loading forever. Opening a password-protected file inside a rar or 7z now
+  asks for the password; before, nothing happened. A wrong password now says
+  "Wrong password" instead of showing an empty archive or "data are damaged".
+- Markdown Editor: bold, italic or struck-through text inside a colour tag, such as
+  `<span style="color: red">**12%**</span>` from other apps, now shows instead of a blank.
+  The line stays as it is in the file unless you edit it; then it is saved as
+  `**<span style="color: red">12%</span>**`, the form the colour button writes.
+
 # 1.0.1 2026-12-22
 
 - New icon: a folded-paper Z in cream, navy and orange.

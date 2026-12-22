@@ -29,7 +29,7 @@ export default {
         name: '名前',
         modified: '更新日時',
         size: 'サイズ',
-        origin: '元のサイズ',
+        packed: '圧縮後',
         deleteConfirm: '削除しますか？',
         deleteFile: 'ファイルを削除',
         emptyFolder: 'このフォルダーは空です',

@@ -29,7 +29,7 @@ export default {
         name: '이름',
         modified: '수정됨',
         size: '크기',
-        origin: '원본',
+        packed: '압축 크기',
         deleteConfirm: '삭제하시겠습니까?',
         deleteFile: '파일 삭제',
         emptyFolder: '이 폴더는 비어 있습니다',
