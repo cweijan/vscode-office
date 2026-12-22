@@ -1,6 +1,6 @@
 # Change log
 
-# 1.0.0 (not released yet)
+# 1.0.0 2026-12-22
 
 First release of Zion Docs, a fork of Office Viewer 4.2.3 by Weijan Chen.
 
@@ -14,7 +14,7 @@ Markdown Editor:
 
 Other changes from Office Viewer:
 
-- New name, icon and publisher (`zion.zion-docs`). All commands and settings now start with `zion-docs.`, so settings from Office Viewer don't carry over.
+- New name, icon and publisher (`zion-tech.zion-docs`). All commands and settings now start with `zion-docs.`, so settings from Office Viewer don't carry over.
 - Remove the "Supported by Database Client" ads.
 - Remove telemetry: Zion Docs collects no usage data.
 - Remove highlighting for nginx configuration files, because its grammar is GPL-licensed. Install an nginx extension if you need it. Nginx code blocks in Markdown are still highlighted.
