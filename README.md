@@ -51,7 +51,7 @@ Right-click in the editor to export to PDF, DOCX or HTML. PDF export needs Chrom
 
 ![Export menu](image/README/export-markdown.png)
 
-PlantUML diagrams are drawn by the public PlantUML server, so the text of each diagram is sent to plantuml.com.
+PlantUML diagrams are drawn by a PlantUML server, which receives the text of each diagram. By default this is the public server at plantuml.com (over HTTPS). To keep diagrams private, run your own server and set `zion-docs.plantumlServer` to its address.
 
 Keyboard shortcuts are listed in [shortcut.md](shortcut.md). In addition:
 

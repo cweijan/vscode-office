@@ -135,7 +135,7 @@ function convertMarkdownToHtml(filename, type, text, config) {
       .use(markdownItAnchor)
       .use(markdownItToc)
       .use(markdownItKatex)
-      .use(markdownItPlantuml)
+      .use(markdownItPlantuml, { server: config.plantumlServer })
       .use(markdownItMermaid)
 
     return md.render(text)

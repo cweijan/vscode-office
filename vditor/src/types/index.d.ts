@@ -562,6 +562,8 @@ interface IOptions {
     codeMirrorTheme?: ICodeMirrorTheme | string;
     /** Mermaid 图表主题。默认值: 'Auto' */
     mermaidTheme?: IMermaidTheme | string;
+    /** PlantUML server that draws diagrams (http or https URL). Default: https://www.plantuml.com/plantuml */
+    plantumlServer?: string;
     /** 阻止 macOS Option 键输入特殊符号。默认值: true */
     preventMacOptionKey?: boolean;
     /** 图标。默认值: 'ant' */

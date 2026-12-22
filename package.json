@@ -664,6 +664,14 @@
 						"default": "Auto",
 						"markdownDescription": "Mermaid diagram theme in the Markdown editor. Auto follows the editor theme."
 					},
+					"zion-docs.plantumlServer": {
+						"type": "string",
+						"default": "https://www.plantuml.com/plantuml",
+						"scope": "machine",
+						"pattern": "^(https?://[^\\s\"'<>]+)?$",
+						"patternErrorMessage": "Enter an address that starts with http:// or https://.",
+						"markdownDescription": "PlantUML server that draws PlantUML diagrams, in the Markdown editor and in exports. The text of each diagram is sent to this server. To keep diagrams private, run your own server (for example the `plantuml/plantuml-server` Docker image) and enter its address, such as `http://localhost:8080`. Applies to Markdown files opened after the change."
+					},
 					"zion-docs.editMode": {
 						"type": "string",
 						"enum": [
