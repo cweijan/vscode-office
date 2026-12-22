@@ -19,6 +19,10 @@
   error and loading forever. Opening a password-protected file inside a rar or 7z now
   asks for the password; before, nothing happened. A wrong password now says
   "Wrong password" instead of showing an empty archive or "data are damaged".
+- Markdown Editor: bold, italic or struck-through text inside a colour tag, such as
+  `<span style="color: red">**12%**</span>` from other apps, now shows instead of a blank.
+  The line stays as it is in the file unless you edit it; then it is saved as
+  `**<span style="color: red">12%</span>**`, the form the colour button writes.
 
 # 1.0.1 2026-12-22
 

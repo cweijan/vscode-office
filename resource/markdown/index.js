@@ -2,6 +2,7 @@ import { getToolbar, bindShortcut, createContextMenu, setAIAvailable, } from "./
 import { observeWorkspaceAbsoluteImages, createMarkdownValueReader, restoreWorkspaceBaseUrls, } from "./imagePath.js";
 import { mapVscodeLanguageToVditorLang } from "./lang.js";
 import { bindLinkErrors } from "./linkError.js";
+import { liftInlineMarkers } from "./inlineMarkers.js";
 
 handler.on("open", async (md) => {
   const { content, rootPath, workspaceBaseUrl, documentCacheId, pendingFragment, shouldRestoreFocus, config, fileName } = md;
@@ -16,7 +17,7 @@ handler.on("open", async (md) => {
   let editor;
   const getMarkdownValue = createMarkdownValueReader(() => editor, workspaceBaseUrl);
   editor = new Vditor('vditor', {
-    value: content,
+    value: liftInlineMarkers(content),
     cdn: rootPath,
     preventMacOptionKey: config.preventMacOptionKey !== false,
     height: '100%',
@@ -158,7 +159,7 @@ handler.on("open", async (md) => {
           return;
         }
         if (getMarkdownValue() !== content) {
-          editor.setValue(content);
+          editor.setValue(liftInlineMarkers(content));
           editor.markSaved();
         }
         handler.emit('markdownBaseline', { source: content, value: getMarkdownValue() });
