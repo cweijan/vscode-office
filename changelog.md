@@ -18,6 +18,12 @@ Other changes from Office Viewer:
 - Remove the "Supported by Database Client" ads.
 - Remove telemetry: Zion Docs collects no usage data.
 - Remove highlighting for nginx configuration files, because its grammar is GPL-licensed. Install an nginx extension if you need it. Nginx code blocks in Markdown are still highlighted.
+- Needs VS Code 1.101 (June 2025) or later.
+- Update the libraries behind the archive, spreadsheet, PSD, EPUB, XMind and maths support to versions that fix known security issues. Most of these let a crafted file freeze or crash a viewer.
+- Markdown to Word export skips crafted ICNS images that could make it hang.
+- Spreadsheets: formula results show at most 15 significant digits, as in Excel, so `=1.2*3` shows 3.6, not 3.5999999999999996.
+- Opening a `.class` file without Java installed now says that Java is needed.
+- REST Client: no more `url.parse()` deprecation warning when opening `.http` files.
 
 The entries below are from Office Viewer.
 

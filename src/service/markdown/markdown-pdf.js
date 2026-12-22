@@ -203,7 +203,7 @@ function convertImgPath(src, filename) {
     href = href.replace(/("|")/g, "")
       .replace(/\\/g, "/")
       .replace(/#/g, "%23")
-    let protocol = url.parse(href).protocol
+    let protocol = (href.match(/^[a-z0-9.+-]+:/i) || [])[0]?.toLowerCase()
     if (protocol === "file:" && href.indexOf("file:///") !== 0) {
       return href.replace(/^file:\/\//, "file:///")
     } else if (protocol === "file:") {
@@ -249,7 +249,7 @@ function resolveCssUrls(css, basePath, type) {
       return match
     }
     if (type === "html" && basePath.includes("katex")) {
-      return `url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/${href.replace(/^\.\//, "")}")`
+      return `url("https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/${href.replace(/^\.\//, "")}")`
     }
     return `url("${url.pathToFileURL(path.resolve(basePath, href)).href}")`
   })

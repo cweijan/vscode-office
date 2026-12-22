@@ -81,7 +81,7 @@ Browse a repository's history without leaving VS Code. Open it from the Source C
 
 ## Building from source
 
-You need [Node.js](https://nodejs.org/) 22 or later and [VS Code](https://code.visualstudio.com/) 1.64 or later.
+You need [Node.js](https://nodejs.org/) 22 or later and [VS Code](https://code.visualstudio.com/) 1.101 or later.
 
 ```bash
 git clone https://github.com/anoj-thilina-perera/zion-docs.git

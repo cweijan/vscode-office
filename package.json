@@ -11,7 +11,7 @@
 		"theme": "dark"
 	},
 	"engines": {
-		"vscode": "^1.64.0",
+		"vscode": "^1.101.0",
 		"node": ">=22"
 	},
 	"keywords": [
@@ -837,7 +837,7 @@
 		"@vscode/extension-telemetry": "^1.5.2",
 		"@zip.js/zip.js": "^2.8.26",
 		"7z-wasm": "^1.2.0",
-		"ag-psd": "^30.1.1",
+		"ag-psd": "^34.2.8",
 		"antd": "^5.15.4",
 		"axios": "^1.18.1",
 		"buffer": "^6.0.3",
@@ -849,14 +849,14 @@
 		"date-format": "^4.0.14",
 		"diff-match-patch": "1.0.5",
 		"epubjs": "^0.3.93",
-		"file-type": "^19.6.0",
+		"file-type": "^22.4.0",
 		"heic2any": "^0.0.4",
 		"highlight.js": "^11.10.0",
 		"hyparquet": "^1.26.1",
 		"hyparquet-writer": "^0.15.7",
 		"iconv-lite": "^0.6.3",
 		"jszip": "^3.10.1",
-		"katex": "^0.16.2",
+		"katex": "^0.19.1",
 		"markdown-it": "^14.1.0",
 		"markdown-it-anchor": "^9.2.0",
 		"markdown-it-checkbox": "^1.1.0",
@@ -865,10 +865,9 @@
 		"markdown-it-obsidian-callouts": "^0.3.4",
 		"markdown-it-plantuml": "^1.4.1",
 		"markdown-it-toc-done-right": "^4.2.0",
-		"mermaid": "^11.15.0",
 		"mind-elixir": "^5.12.2",
 		"mustache": "^4.0.1",
-		"node-html-parser": "^7.0.1",
+		"node-html-parser": "^9.0.22",
 		"opentype.js": "1.3.4",
 		"pdf-lib": "^1.11.2",
 		"pptxviewjs": "^1.1.9",
@@ -886,10 +885,18 @@
 		"react-dom": "^19.2.7",
 		"react-image-gallery": "^1.3.0",
 		"save-svg-as-png": "^1.4.17",
-		"tar": "^7.5.16",
+		"tar": "^8.1.12",
 		"utif": "^3.1.0",
 		"vscode-html-to-docx": "^1.1.3",
-		"xlsx": "^0.18.5",
+		"xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
 		"yaml": "^2.9.0"
+	},
+	"overrides": {
+		"epubjs": {
+			"@xmldom/xmldom": "0.8.15"
+		},
+		"@mind-elixir/import-xmind": {
+			"fast-xml-parser": "^5.12.1"
+		}
 	}
 }

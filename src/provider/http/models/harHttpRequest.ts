@@ -1,5 +1,4 @@
-import { ParsedUrlQuery } from 'querystring';
-import { parse as urlParse } from 'url';
+import { parse as parseQuery, ParsedUrlQuery } from 'querystring';
 
 export interface HARNameValue {
     name: string;
@@ -42,7 +41,9 @@ export class HARHttpRequest {
     public queryString: HARParam[];
 
     public constructor(public method: string, public url: string, public headers: HARHeader[], public cookies: HARCookie[], public postData?: HARPostData) {
-        const queryObj = urlParse(url, true).query;
+        const withoutHash = url.split('#')[0];
+        const queryStart = withoutHash.indexOf('?');
+        const queryObj = parseQuery(queryStart >= 0 ? withoutHash.slice(queryStart + 1) : '');
         this.queryString = this.flatten(queryObj);
     }
 
