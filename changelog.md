@@ -1,5 +1,10 @@
 # Change log
 
+# 1.0.1 2026-12-22
+
+- New icon: a folded-paper Z in cream, navy and orange.
+- The Marketplace page banner is now cream to match.
+
 # 1.0.0 2026-12-22
 
 First release of Zion Docs, a fork of Office Viewer 4.2.3 by Weijan Chen.

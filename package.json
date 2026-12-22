@@ -2,13 +2,13 @@
 	"name": "zion-docs",
 	"displayName": "Zion Docs",
 	"description": "View docx, xlsx, pptx, PDF and other files, and edit Markdown with a WYSIWYG editor and colour tools. Based on Office Viewer by Weijan Chen.",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"license": "MIT",
 	"publisher": "zion-tech",
 	"icon": "image/logo.png",
 	"galleryBanner": {
-		"color": "#051539",
-		"theme": "dark"
+		"color": "#FFF4EC",
+		"theme": "light"
 	},
 	"engines": {
 		"vscode": "^1.101.0",
