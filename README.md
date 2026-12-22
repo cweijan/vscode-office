@@ -1,129 +1,103 @@
 # Zion Docs
 
-View Word, Excel, PowerPoint, PDF and many other files inside VS Code, and write Markdown in a WYSIWYG editor with colour and formatting tools.
+**Open Word, Excel, PowerPoint and PDF files right inside VS Code**, without switching to another app. Write notes and documents in Markdown with an editor that works like a word processor, with colours, tables and callouts.
 
-Zion Docs is a fork of [Office Viewer](https://github.com/cweijan/vscode-office) by Weijan Chen. It is an independent project, not affiliated with or endorsed by Weijan Chen or Microsoft.
+![A Word document open in Zion Docs, with a formatting toolbar above the page](image/README/word-viewer.png)
 
-## Supported files
+## What you can do
 
-- Excel: `.xls`, `.xlsx`, `.xlsm`, `.csv`, `.ods`
-- Word: `.docx`, `.dotx`
-- PowerPoint: `.pptx`, `.pptm`
-- PDF and eBook: `.pdf`, `.epub`
-- Images: `.heic`, `.heif`, `.tiff`
-- Design: `.psd`, `.xmind`, `.icns`, `.svg`
-- Fonts: `.ttf`, `.otf`, `.woff`, `.woff2`
-- Markdown: `.md`, `.markdown`
-- HTML: `.html`, `.htm`
-- HTTP requests: `.http`, `.rest`
-- Java: `.class` (decompiled)
-- Archives: `.zip`, `.jar`, `.vsix`, `.rar`, `.7z`, `.tar`, `.tar.gz`, `.tgz`, `.apk`
+- **Read and edit Word documents**: change text and formatting, then save.
+- **Open Excel spreadsheets and CSV files**: see formulas, edit cells and save.
+- **Look through PowerPoint presentations** slide by slide.
+- **Read PDFs and eBooks**, with a table of contents to jump around.
+- **Write Markdown like a word processor**: bold, colours, tables and checklists appear as you type, and you can export to PDF or Word.
+- **Look inside zip, rar and 7z files**: open a single file without unpacking the whole archive, even if it has a password.
+- **View photos, fonts and design files**: iPhone photos (HEIC), Photoshop files, XMind mind maps and fonts.
+- **Browse your Git history** as a picture of branches and changes.
+
+Zion Docs is free, shows no ads, and does not collect any data about you.
+
+## Getting started
+
+1. Install Zion Docs from the Extensions view in VS Code.
+2. Open a file, for example by double-clicking it in the Explorer. Supported files open in Zion Docs automatically.
+3. Prefer VS Code's own editor for a file type? Right-click the file, choose **Open With…**, then pick the editor you want. **Configure default editor for…** at the bottom of that list makes the choice stick.
+
+## Spreadsheets
+
+Excel files open in a grid with a formula bar, sheet tabs and a toolbar for fonts, colours and borders.
 
 ![A spreadsheet open in Zion Docs, with the formula bar showing =SUM(D2:D6)](image/README/spreadsheet-viewer.png)
 
-## What Zion Docs adds
+## Presentations and PDFs
 
-Compared with Office Viewer 4.2.3:
+PowerPoint files show a list of slides on the left and the selected slide on the right. PDFs open with an outline, search, zoom and a dark mode for reading at night.
 
-- **Colour and formatting tools** in the Markdown toolbar:
-  - text colour and background colour, from a palette or any custom colour
-  - underline, highlight, superscript, subscript and keyboard key
-  - clear formatting, indent and outdent
-  - callouts: Note, Tip, Important, Warning and Caution
-  - an **Insert** menu: table of contents, footnote, math block, Mermaid diagram, collapsible section and today's date
-- **No ads.** The "Supported by Database Client" banners are gone.
-- **No telemetry.** Zion Docs does not collect usage data.
+![A PowerPoint presentation open in Zion Docs, with slide thumbnails on the left](image/README/powerpoint-viewer.png)
 
-Markdown has no syntax for colours, so they are saved as small HTML tags, for example `<span style="color: #e03e2d">text</span>`.
-
-![The Markdown editor with the text colour palette open, above callouts, a task list and a table with coloured cells](image/README/markdown-colour-tools.png)
+![A PDF open in Zion Docs, with its outline on the left](image/README/pdf-viewer.png)
 
 ## Markdown editor
 
-Markdown files open in a WYSIWYG editor. To use the built-in VS Code editor instead, add this to your `settings.json`:
+Markdown files open in an editor that shows formatting as you type, so you don't have to look at symbols like `**` or `#`. The toolbar adds:
 
-```json
-{
-    "workbench.editorAssociations": {
-        "*.md": "default",
-        "*.markdown": "default"
-    }
-}
-```
+- text colour and highlight colour, from a palette or any colour you choose
+- underline, superscript, subscript and more
+- callout boxes for notes, tips and warnings
+- an **Insert** menu for a table of contents, footnotes, diagrams, maths and today's date
 
-Right-click in the editor to export to PDF, DOCX or HTML. PDF export needs Chromium; set its path with the `zion-docs.chromiumPath` setting.
+![The Markdown editor with the text colour palette open, above callouts, a task list and a table with coloured cells](image/README/markdown-colour-tools.png)
 
-![Export menu](image/README/export-markdown.png)
+To save a copy as a PDF, a Word document or a web page, right-click in the editor and choose **Export PDF**, **Export Docx** or **Export HTML**. PDF export needs Google Chrome or Chromium on your computer.
 
-PlantUML diagrams are drawn by a PlantUML server, which receives the text of each diagram. By default this is the public server at plantuml.com (over HTTPS). To keep diagrams private, run your own server and set `zion-docs.plantumlServer` to its address.
+![The right-click menu with Export PDF, Export Docx and Export HTML](image/README/export-markdown.png)
 
-Keyboard shortcuts are listed in [shortcut.md](shortcut.md). In addition:
-
-- New line: `Ctrl+Enter` / `⌘ Enter`
-- Hard line break: `Shift+Enter` / `⇧ Enter`
-- Edit link: `Alt+Enter` / `^ Enter`
-- Set code block language: `Alt+Enter` / `^ Enter`
-- Edit in VS Code: `Ctrl+Alt+E` / `⌘ ^ E`
-- Paste as plain text: `Ctrl+Shift+V` / `⌘ ⇧ V`
+Handy shortcuts: `Ctrl+Enter` (`⌘ Enter` on a Mac) starts a new line below, and `Ctrl+Shift+V` (`⌘ ⇧ V`) pastes without formatting. See [all shortcuts](shortcut.md).
 
 ## Git History
 
-Browse a repository's history without leaving VS Code. Open it from the Source Control view, the editor title bar, or the right-click menu in the editor or the Explorer.
+See every change in a project as a timeline, with branches and versions drawn as a graph. Open it from the Source Control view, or run **View Git History** from the Command Palette (`Ctrl+Shift+P`).
 
 ![Git History showing a branch graph, a merged feature branch and a version tag](image/README/git-history.png)
 
-## Other features
+## Supported files
 
-- HTML: live preview while you edit; press `Ctrl+Shift+V` to open it
-- YAML: document outline, and Go to Definition for anchors and aliases
-- HTTP: send requests from `.http` and `.rest` files with `Ctrl+Enter` / `⌘ Enter` (based on [REST Client](https://github.com/Huachao/vscode-restclient))
-- Java: decompile and view `.class` files
-- Themes: the **Material Icon Theme (Zion Docs)** file icons and the **One Dark Modern** colour themes
+| Type | Files |
+| --- | --- |
+| Word | `.docx`, `.dotx` |
+| Excel and other spreadsheets | `.xlsx`, `.xls`, `.xlsm`, `.csv`, `.ods` |
+| PowerPoint | `.pptx`, `.pptm` |
+| PDF and eBooks | `.pdf`, `.epub` |
+| Markdown | `.md`, `.markdown` |
+| Archives | `.zip`, `.rar`, `.7z`, `.tar`, `.tar.gz`, `.tgz`, `.jar`, `.apk`, `.vsix` |
+| Photos and images | `.heic`, `.heif`, `.tiff`, `.svg`, `.icns` |
+| Design | `.psd` (Photoshop), `.xmind` (mind maps) |
+| Fonts | `.ttf`, `.otf`, `.woff`, `.woff2` |
+| For developers | `.html` (live preview), `.http` and `.rest` (send web requests), `.class` (Java, shown as source code) |
+
+Zion Docs also includes a file icon theme, **Material Icon Theme (Zion Docs)**, and the **One Dark Modern** colour themes.
+
+## Privacy
+
+Zion Docs does not collect usage data, and your files stay on your computer. The one exception is PlantUML diagrams in Markdown: their text is sent to the public PlantUML server (plantuml.com) to be drawn. If your diagrams are private, search Settings for "PlantUML server" and enter the address of a server you run yourself.
 
 ## Switching from Office Viewer
 
-- Settings now start with `zion-docs.` instead of `vscode-office.`. Copy over any you changed.
-- Disable Office Viewer, so the two extensions don't compete to open the same files.
+Zion Docs is based on Office Viewer. If you used it before:
 
-## Building from source
+- Turn off Office Viewer, so the two don't both try to open the same files.
+- Settings now start with `zion-docs.` instead of `vscode-office.`, so copy over any you changed.
 
-You need [Node.js](https://nodejs.org/) 22 or later and [VS Code](https://code.visualstudio.com/) 1.101 or later.
+## Help and feedback
 
-```bash
-git clone https://github.com/anoj-thilina-perera/zion-docs.git
-cd zion-docs
-npm ci
-```
+- Found a problem or have an idea? [Open an issue on GitHub](https://github.com/anoj-thilina-perera/zion-docs/issues).
+- Enjoying Zion Docs? A [review on the Marketplace](https://marketplace.visualstudio.com/items?itemName=zion-tech.zion-docs&ssr=false#review-details) helps others find it.
+- Want to build it yourself or help out? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-`npm ci` installs the exact versions in `package-lock.json`. `.nvmrc` names the Node.js version, so `nvm use` picks it.
+## Credits and licence
 
-- Desktop extension (all features): run `npm run dev`, then press `F5` in VS Code, or choose **Extension** in Run and Debug.
-- Web extension (Markdown, HTML and YAML in the browser): run `npm run dev:web`, then choose **Extension (Web)**.
-- Production build: `npm run build`. To package a `.vsix`: `npm run package`.
+Zion Docs is a fork of [Office Viewer](https://github.com/cweijan/vscode-office) by Weijan Chen. It is an independent project, not affiliated with or endorsed by Weijan Chen or Microsoft.
 
-To bring in a new Office Viewer release, run `node scripts/sync-upstream.mjs` to list releases not merged yet, then `node scripts/sync-upstream.mjs merge`. It needs a git remote called `upstream` pointing at the original. After the merge it runs `scripts/rebrand.mjs`, which renames the original's IDs to `zion-docs.*` and warns if the ads or the GPL-licensed nginx grammar came back. It also runs `npm install` if dependencies changed, regenerates the third-party notices, and builds and tests. If there are conflicts, fix them, then run `node scripts/sync-upstream.mjs continue`. It never commits, so review the result first.
+It is built on many open-source projects, including [pdf.js](https://github.com/mozilla/pdf.js/), [docx-editor](https://github.com/eigenpal/docx-editor), [pptxviewjs](https://www.npmjs.com/package/pptxviewjs), [SheetJS](https://github.com/SheetJS/sheetjs), [x-spreadsheet](https://github.com/myliang/x-spreadsheet), [epub.js](https://github.com/futurepress/epub.js), [ag-psd](https://github.com/Agamnentzar/ag-psd), [mind-elixir](https://github.com/ssshooter/mind-elixir-core), [heic2any](https://github.com/alexcorvi/heic2any), the [JetBrains Java decompiler](https://github.com/JetBrains/intellij-community/tree/master/plugins/java-decompiler/engine), [REST Client](https://github.com/Huachao/vscode-restclient), [Vditor](https://github.com/Vanessa219/vditor) and [Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme). The full list, with each project's licence, is in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
-## Credits
-
-Zion Docs is built on [Office Viewer](https://github.com/cweijan/vscode-office) by Weijan Chen, and on these projects:
-
-- PDF rendering: [mozilla/pdf.js](https://github.com/mozilla/pdf.js/)
-- DOCX rendering: [eigenpal/docx-editor](https://github.com/eigenpal/docx-editor)
-- PPTX rendering: [pptxviewjs](https://www.npmjs.com/package/pptxviewjs)
-- XLSX rendering:
-  - [SheetJS/sheetjs](https://github.com/SheetJS/sheetjs): XLSX parsing
-  - [myliang/x-spreadsheet](https://github.com/myliang/x-spreadsheet): XLSX rendering
-- EPUB: [futurepress/epub.js](https://github.com/futurepress/epub.js)
-- PSD: [ag-psd](https://github.com/Agamnentzar/ag-psd)
-- XMind: [mind-elixir](https://github.com/ssshooter/mind-elixir-core), [@mind-elixir/import-xmind](https://github.com/ssshooter/mind-elixir-core)
-- HEIC conversion: [heic2any](https://github.com/alexcorvi/heic2any)
-- Java decompiler: [JetBrains/java-decompiler](https://github.com/JetBrains/intellij-community/tree/master/plugins/java-decompiler/engine)
-- HTTP: [REST Client](https://github.com/Huachao/vscode-restclient)
-- Markdown: [Vanessa219/vditor](https://github.com/Vanessa219/vditor)
-- Material Icon Theme: [material-extensions/vscode-material-icon-theme](https://github.com/material-extensions/vscode-material-icon-theme)
-
-The full list, with each project's licence, is in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
-
-## Licence
-
-[MIT](LICENSE). Copyright Weijan Chen (Office Viewer) and Thilina Perera (Zion Docs). Code from other projects keeps its own licence: see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+[MIT licence](LICENSE). Copyright Weijan Chen (Office Viewer) and Thilina Perera (Zion Docs).

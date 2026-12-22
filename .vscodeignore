@@ -34,3 +34,6 @@ index.html
 CLAUDE.md
 .nvmrc
 image/logo.svg
+
+# README screenshots are linked from GitHub, not needed in the package
+image/README/**
