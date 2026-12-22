@@ -12,6 +12,8 @@
 - Font viewer: fonts with tens of thousands of glyphs open in seconds instead of half a
   minute. Glyphs are drawn as they scroll into view, clicking a glyph no longer redraws
   the whole list, and searching for text like "(" no longer breaks the view.
+- `.pjpeg` and `.pjp` images open in the image viewer. Before, they opened as a binary
+  file in the text editor, because VS Code's own image preview does not know them.
 
 # 1.0.1 2026-12-22
 

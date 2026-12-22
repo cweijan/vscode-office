@@ -423,6 +423,12 @@
 					},
 					{
 						"filenamePattern": "*.heic"
+					},
+					{
+						"filenamePattern": "*.pjpeg"
+					},
+					{
+						"filenamePattern": "*.pjp"
 					}
 				]
 			},
@@ -493,12 +499,6 @@
 					},
 					{
 						"filenamePattern": "*.jpeg"
-					},
-					{
-						"filenamePattern": "*.pjpeg"
-					},
-					{
-						"filenamePattern": "*.pjp"
 					},
 					{
 						"filenamePattern": "*.webp"
