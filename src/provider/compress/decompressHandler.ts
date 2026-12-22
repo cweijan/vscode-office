@@ -6,7 +6,7 @@ import { resolve } from "path";
 import { Uri, commands } from "vscode";
 
 export function handlerCommonDecompress(uri: Uri, handler: Handler) {
-    const decompressPath = `${tmpdir()}/officeViewer-decompress-${new Date().getTime()}`;
+    const decompressPath = `${tmpdir()}/zion-docs-decompress-${new Date().getTime()}`;
     handler
         .on('showInExplorer', () => {
             const path = uri.fsPath;

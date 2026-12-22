@@ -10,7 +10,7 @@ export default {
         close: 'Close',
         delete: 'Delete',
         loading: 'Loading...',
-        officeViewer: 'Office Viewer',
+        officeViewer: 'Zion Docs',
         switchToLight: 'Switch to light mode',
         switchToDark: 'Switch to adaptive dark mode',
         editInVscode: 'Edit In VS Code',

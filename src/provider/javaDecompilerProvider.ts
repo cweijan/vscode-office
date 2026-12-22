@@ -88,7 +88,7 @@ export class JavaDecompilerProvider implements TextDocumentContentProvider {
     }
 
     private async decompileClass(classPath: string): Promise<string> {
-        const tempDir = mkdtempSync(join(tmpdir(), 'office-decompile-'));
+        const tempDir = mkdtempSync(join(tmpdir(), 'zion-docs-decompile-'));
         try {
             await execFileAsync('java', [
                 '-cp', this.decompilerJar,

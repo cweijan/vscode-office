@@ -77,8 +77,8 @@ export class HttpResponseView {
 
     public constructor() {
         workspace.registerTextDocumentContentProvider(this.scheme, this.contentProvider);
-        commands.registerCommand('vscode-office.copy-response-body', () => this.copyBody());
-        commands.registerCommand('vscode-office.save-response-body', () => this.saveBody());
+        commands.registerCommand('zion-docs.copy-response-body', () => this.copyBody());
+        commands.registerCommand('zion-docs.save-response-body', () => this.saveBody());
     }
 
     public async render(response: HttpResponse, column?: ViewColumn) {
