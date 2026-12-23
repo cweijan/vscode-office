@@ -1,10 +1,12 @@
 import { basename } from 'path';
+import prettyBytes from '@/service/zip/pretty-bytes';
 
 export interface ArchiveFileInfo {
     name: string;
     entryName: string;
-    fileSize: number;
-    compressedSize: number;
+    /** Shown in the viewer, e.g. "234k". The *Origin fields hold the byte counts. */
+    fileSize: string;
+    compressedSize: string;
     isDirectory?: boolean;
     children?: ArchiveFileInfo[];
     modifyDateTime?: string | null;
@@ -30,8 +32,8 @@ function ensureFolder(
     const dirInfo: ArchiveFileInfo = {
         name: basename(folderPath),
         entryName: folderPath,
-        fileSize: 0,
-        compressedSize: 0,
+        fileSize: '',
+        compressedSize: '',
         isDirectory: true,
         children: [],
     };
@@ -68,8 +70,8 @@ export function buildFileTree(
         const fileInfo: ArchiveFileInfo = {
             name: basename(path),
             entryName: path,
-            fileSize: item.fileSize,
-            compressedSize: item.compressedSize,
+            fileSize: prettyBytes(item.fileSize),
+            compressedSize: prettyBytes(item.compressedSize),
             fileSizeOrigin: item.fileSize,
             compressedSizeOrigin: item.compressedSize,
             modifyDateTime: item.modifyDateTime,
@@ -87,8 +89,21 @@ export function buildFileTree(
 
     files.sort(sortEntries);
     for (const key in folderMap) {
-        folderMap[key].children!.sort(sortEntries);
+        const folder = folderMap[key];
+        folder.children!.sort(sortEntries);
+        // Folders show the total of everything inside them, as in the zip viewer.
+        folder.fileSize = prettyBytes(sum(folder.children!, 'fileSizeOrigin'));
+        folder.compressedSize = prettyBytes(sum(folder.children!, 'compressedSizeOrigin'));
     }
 
     return { files, folderMap, filePaths };
+}
+
+function sum(items: ArchiveFileInfo[], prop: 'fileSizeOrigin' | 'compressedSizeOrigin'): number {
+    let total = 0;
+    for (const item of items) {
+        total += item[prop] ?? 0;
+        if (item.children) total += sum(item.children, prop);
+    }
+    return total;
 }

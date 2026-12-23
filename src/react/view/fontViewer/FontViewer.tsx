@@ -1,84 +1,213 @@
 import { SearchOutlined } from '@ant-design/icons'
 import { Card, Flex, Input } from 'antd'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { createContext, memo, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { useWindowSize } from '../../util/reactUtils'
 import { handler } from '../../util/vscode'
-import Sponsor from '../components/Sponsor'
 import './FontViewer.less'
 import { FontInfo, formatUnicode, loadFont, renderGlyphItem, renderGlyphPreview } from './fontViewerMain'
+
+const CHUNK_SIZE = 600
+const SEARCH_DEBOUNCE_MS = 150
+
+interface GlyphVisibility {
+    observe: (element: Element, draw: () => void) => void
+    unobserve: (element: Element) => void
+}
+
+const GlyphVisibilityContext = createContext<GlyphVisibility>(null)
+
+interface GlyphCellProps {
+    glyphKey: string
+    selected: boolean
+    fontInfo: FontInfo
+    onSelect: (glyphKey: string) => void
+}
+
+const GlyphCell = memo(function GlyphCell({ glyphKey, selected, fontInfo, onSelect }: GlyphCellProps) {
+    const canvasRef = useRef<HTMLCanvasElement>(null)
+    const visibility = useContext(GlyphVisibilityContext)
+
+    useEffect(() => {
+        const canvas = canvasRef.current
+        if (!canvas || !visibility) return
+        canvas.getContext('2d')?.clearRect(0, 0, canvas.width, canvas.height)
+        let drawn = false
+        const draw = () => {
+            if (drawn) return
+            drawn = true
+            renderGlyphItem(fontInfo, canvas, glyphKey)
+            visibility.unobserve(canvas)
+        }
+        visibility.observe(canvas, draw)
+        return () => visibility.unobserve(canvas)
+    }, [glyphKey, fontInfo, visibility])
+
+    return (
+        <canvas
+            ref={canvasRef}
+            width="100"
+            height="84"
+            className={`item${selected ? ' selected' : ''}`}
+            id={`g${glyphKey}`}
+            onClick={() => onSelect(glyphKey)}
+        />
+    )
+})
+
+function escapeRegExp(text: string) {
+    return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}
 
 /**
  * https://github.com/mathew-kurian/CharacterMap
  */
 export default function FontViewer() {
-    const [font, setFont] = useState(null)
+    const [fontInfo, setFontInfo] = useState<FontInfo>(null)
+    const [searchText, setSearchText] = useState('')
     const [search, setSearch] = useState('')
-    const fontInfoRef = useRef<FontInfo>(null)
     const [glyph, setGlyph] = useState(null)
     const [selectedKey, setSelectedKey] = useState<string | null>(null)
+    const [visibleCount, setVisibleCount] = useState(CHUNK_SIZE)
     const previewRef = useRef<HTMLCanvasElement>(null)
+    const scrollRef = useRef<HTMLDivElement>(null)
+    const sentinelRef = useRef<HTMLDivElement>(null)
+    const observerRef = useRef<IntersectionObserver>(null)
+    const callbacksRef = useRef(new WeakMap<Element, () => void>())
     const [_, height] = useWindowSize()
 
     useEffect(() => {
         handler.on("open", async (content) => {
-            const fontInfo = await loadFont(content)
-            setFont(fontInfo.font)
-            fontInfoRef.current = fontInfo
+            const info = await loadFont(content)
+            setFontInfo(info)
             setGlyph(null)
             setSelectedKey(null)
+            setSearchText('')
+            setSearch('')
         }).emit("init")
     }, [])
 
-    const glyphKeys = useMemo(() => {
+    useEffect(() => {
+        const timer = setTimeout(() => setSearch(searchText), SEARCH_DEBOUNCE_MS)
+        return () => clearTimeout(timer)
+    }, [searchText])
+
+    const font = fontInfo?.font
+
+    const allKeys = useMemo(() => {
         if (!font) return []
-        const keys = Object.keys(font.glyphs.glyphs)
-        if (!search) return keys
-        const pattern = new RegExp(search, 'i')
+        return Object.keys(font.glyphs.glyphs)
+    }, [font])
+
+    const glyphKeys = useMemo(() => {
+        if (!allKeys.length) return []
+        if (!search) return allKeys
+        const pattern = new RegExp(escapeRegExp(search), 'i')
+        const glyphs = font.glyphs.glyphs
         const filtered: string[] = []
-        for (const key of keys) {
-            if (font.glyphs.glyphs[key].name.match(pattern)) {
+        for (const key of allKeys) {
+            const name = glyphs[key]?.name
+            if (name && pattern.test(name)) {
                 filtered.push(key)
             }
         }
         return filtered
-    }, [font, search])
+    }, [font, allKeys, search])
 
-    const icons = useMemo(() => (
-        glyphKeys.map((key) => (
-            <canvas
-                width="100"
-                height="84"
-                key={key}
-                className={`item${selectedKey === key ? ' selected' : ''}`}
-                id={`g${key}`}
-                onClick={() => {
-                    setGlyph(font.glyphs.glyphs[key])
-                    setSelectedKey(key)
-                }}
-            />
-        ))
-    ), [font, glyphKeys, selectedKey])
+    const [chunkKeys, setChunkKeys] = useState<string[]>(glyphKeys)
+    if (chunkKeys !== glyphKeys) {
+        setChunkKeys(glyphKeys)
+        setVisibleCount(CHUNK_SIZE)
+    }
+    const shownCount = chunkKeys === glyphKeys
+        ? Math.min(visibleCount, glyphKeys.length)
+        : Math.min(CHUNK_SIZE, glyphKeys.length)
+    const hasMore = shownCount < glyphKeys.length
+
+    const visibleKeys = useMemo(
+        () => glyphKeys.slice(0, shownCount),
+        [glyphKeys, shownCount]
+    )
 
     useEffect(() => {
-        if (!font) return
-        for (const key of glyphKeys) {
-            const ele = document.getElementById(`g${key}`)
-            if (!ele) continue
-            renderGlyphItem(fontInfoRef.current, ele as HTMLCanvasElement, key)
+        if (scrollRef.current) scrollRef.current.scrollTop = 0
+    }, [glyphKeys])
+
+    const getObserver = useCallback(() => {
+        if (!observerRef.current) {
+            observerRef.current = new IntersectionObserver((entries) => {
+                for (const entry of entries) {
+                    if (!entry.isIntersecting) continue
+                    const draw = callbacksRef.current.get(entry.target)
+                    if (draw) draw()
+                }
+            }, {
+                root: scrollRef.current,
+                rootMargin: '400px',
+            })
         }
-    }, [icons, font, glyphKeys])
+        return observerRef.current
+    }, [])
+
+    const visibility = useMemo<GlyphVisibility>(() => ({
+        observe: (element, draw) => {
+            callbacksRef.current.set(element, draw)
+            getObserver().observe(element)
+        },
+        unobserve: (element) => {
+            callbacksRef.current.delete(element)
+            observerRef.current?.unobserve(element)
+        },
+    }), [getObserver])
 
     useEffect(() => {
-        if (!glyph || !previewRef.current || !fontInfoRef.current) return
-        renderGlyphPreview(fontInfoRef.current, previewRef.current, selectedKey)
-    }, [glyph, selectedKey])
+        return () => {
+            observerRef.current?.disconnect()
+            observerRef.current = null
+            callbacksRef.current = new WeakMap()
+        }
+    }, [fontInfo])
+
+    useEffect(() => {
+        const sentinel = sentinelRef.current
+        if (!hasMore || !sentinel) return
+        visibility.observe(sentinel, () => {
+            setVisibleCount(count => Math.min(count + CHUNK_SIZE, glyphKeys.length))
+        })
+        return () => visibility.unobserve(sentinel)
+        // shownCount: observe again after each chunk, so a sentinel that is still in view
+        // (tall window, fast scrolling) reports again and the next chunk loads.
+    }, [hasMore, glyphKeys, visibility, shownCount])
+
+    const handleSelect = useCallback((key: string) => {
+        if (!fontInfo) return
+        setGlyph(fontInfo.font.glyphs.glyphs[key])
+        setSelectedKey(key)
+    }, [fontInfo])
+
+    useEffect(() => {
+        if (!glyph || !previewRef.current || !fontInfo) return
+        renderGlyphPreview(fontInfo, previewRef.current, selectedKey)
+    }, [glyph, selectedKey, fontInfo])
+
+    const icons = visibleKeys.map((key) => (
+        <GlyphCell
+            key={key}
+            glyphKey={key}
+            selected={selectedKey === key}
+            fontInfo={fontInfo}
+            onSelect={handleSelect}
+        />
+    ))
 
     return (
         <Flex className="font-viewer">
-            <div style={{ background: '#FFF', overflow: 'auto', height, flexGrow: 1 }}>
-                <div id="glyph-list-end">
-                    {icons}
-                </div>
+            <div ref={scrollRef} style={{ background: '#FFF', overflow: 'auto', height, flexGrow: 1 }}>
+                <GlyphVisibilityContext.Provider value={visibility}>
+                    <div id="glyph-list-end">
+                        {icons}
+                    </div>
+                    {hasMore && <div ref={sentinelRef} id="glyph-list-sentinel" style={{ width: '100%', height: 1 }} />}
+                </GlyphVisibilityContext.Provider>
             </div>
 
             <Flex className="sidebar" style={{ height }}>
@@ -89,12 +218,12 @@ export default function FontViewer() {
                             prefix={<SearchOutlined />}
                             allowClear
                             autoFocus
-                            value={search}
-                            onChange={e => setSearch(e.target.value)}
+                            value={searchText}
+                            onChange={e => setSearchText(e.target.value)}
                         />
                         {font && (
                             <div className="glyph-count">
-                                {glyphKeys.length} / {Object.keys(font.glyphs.glyphs).length} glyphs
+                                {glyphKeys.length} / {allKeys.length} glyphs
                             </div>
                         )}
                     </Card>
@@ -133,8 +262,8 @@ export default function FontViewer() {
                     </Card>
                 </div>
 
-                <div className="sidebar-bottom">
-                    <Sponsor variant="sidebar" />
+                <div className="footer">
+                    Powered by OpenType.js
                 </div>
             </Flex>
         </Flex>

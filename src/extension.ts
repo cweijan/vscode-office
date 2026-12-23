@@ -36,13 +36,13 @@ export async function activate(context: vscode.ExtensionContext) {
 	const classViewerInstance = new ClassViewerProvider(context);
 	const markdownEditorProvider = new MarkdownEditorProvider(context)
 	context.subscriptions.push(
-		vscode.commands.registerCommand('office.markdown.switch', (uri) => { markdownService.switchEditor(uri) }),
-		vscode.commands.registerCommand('office.csv.switch', (uri) => { switchCsvEditor(uri) }),
-		vscode.commands.registerCommand('office.markdown.paste', () => { markdownService.loadClipboardImage() }),
-		vscode.commands.registerCommand('office.html.preview', uri => HtmlService.previewHtml(uri, context)),
+		vscode.commands.registerCommand('zion-docs.markdown.switch', (uri) => { markdownService.switchEditor(uri) }),
+		vscode.commands.registerCommand('zion-docs.csv.switch', (uri) => { switchCsvEditor(uri) }),
+		vscode.commands.registerCommand('zion-docs.markdown.paste', () => { markdownService.loadClipboardImage() }),
+		vscode.commands.registerCommand('zion-docs.html.preview', uri => HtmlService.previewHtml(uri, context)),
 		vscode.workspace.registerTextDocumentContentProvider('decompile_java', new JavaDecompilerProvider(context)),
-		vscode.window.registerCustomEditorProvider("cweijan.markdownViewer", markdownEditorProvider, viewOption),
-		vscode.window.registerCustomEditorProvider("cweijan.markdownPreview", markdownEditorProvider, viewOption),
+		vscode.window.registerCustomEditorProvider("zion-docs.markdownViewer", markdownEditorProvider, viewOption),
+		vscode.window.registerCustomEditorProvider("zion-docs.markdownPreview", markdownEditorProvider, viewOption),
 		archiveViewerInstance.bindCustomEditor(viewOption),
 		classViewerInstance.bindCustomEditor(viewOption),
 		...viewerInstance.bindCustomEditors(viewOption)

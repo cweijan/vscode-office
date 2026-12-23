@@ -93,6 +93,117 @@
   }
 }
 
+.vditor-hint:has(.vditor-color-panel) {
+  max-width: none;
+  margin-top: 6px;
+  padding: 6px;
+}
+
+.vditor-hint:has(.vditor-dropdown-menu__item) {
+  max-width: none;
+  margin-top: 6px;
+  padding: 4px;
+
+  & > button.vditor-dropdown-menu__item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 5px 10px 5px 8px;
+  }
+}
+
+.vditor-dropdown-menu__emoji {
+  width: 16px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1;
+}
+
+/* Text glyphs for toolbar actions codicons do not cover (underline, superscript, subscript). */
+.vditor-text-icon {
+  display: inline-block;
+  width: 16px;
+  text-align: center;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  flex-shrink: 0;
+
+  sup,
+  sub {
+    font-size: 8px;
+    line-height: 0;
+  }
+
+  &--underline {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
+.vditor-color-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  line-height: normal;
+
+  &__action {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 6px;
+    border: 0;
+    border-radius: var(--vditor-popover-radius, 6px);
+    background-color: transparent;
+    color: var(--toolbar-icon-color);
+    font-size: var(--ui-font-size, 13px);
+    cursor: pointer;
+    white-space: nowrap;
+
+    &:hover {
+      background-color: color-mix(in srgb, var(--toolbar-icon-color) 8%, transparent);
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(8, 20px);
+    gap: 5px;
+    padding: 0 6px;
+  }
+
+  &__swatch {
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 1px solid color-mix(in srgb, var(--toolbar-icon-color) 20%, transparent);
+    border-radius: 4px;
+    background-color: var(--vditor-swatch-color);
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+
+    &:hover {
+      transform: scale(1.15);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--toolbar-icon-color) 30%, transparent);
+    }
+  }
+
+  &__custom {
+    position: relative;
+
+    input[type="color"] {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+  }
+}
+
 .vditor-hint:has(.vditor-editor-theme-panel) {
   padding: 4px 0;
   margin-top: 6px;

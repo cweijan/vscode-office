@@ -5,7 +5,6 @@ import { handler } from '../../util/vscode';
 import { type ImageSource, resolveImageSrc, revokeObjectUrl } from './convertImage';
 import './Image.less';
 import { createBrowseWheelHandler } from './browseWheel';
-import SponsorBar from '../components/SponsorBar';
 
 type WheelMode = 'navigate' | 'zoom';
 
@@ -142,9 +141,12 @@ export default function Image() {
         const next = (index + count) % count;
         setZoom(1);
         setActiveIndex(next);
-        const title = info.images[next]?.title;
-        if (title) handler.emit('slideTitle', title);
     }, [info.images]);
+
+    useEffect(() => {
+        const title = info.images[activeIndex]?.title;
+        if (title) handler.emit('slideTitle', title);
+    }, [info.images, activeIndex]);
 
     useEffect(() => {
         const onWheel = (e: WheelEvent) => {
@@ -207,7 +209,6 @@ export default function Image() {
                 slideDuration={0} showIndex={true} showFullscreenButton={false} showPlayButton={false}
                 onSlide={selectImage}
             />
-            <SponsorBar placement="center" />
         </div>
     );
 };

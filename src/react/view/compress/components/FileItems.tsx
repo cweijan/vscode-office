@@ -27,8 +27,8 @@ interface Column {
 const columns: Column[] = [
     { key: 'name', title: $t('compress.name'), sortable: true, className: 'zip-col-name' },
     { key: 'modifyDateTime', title: $t('compress.modified'), width: '160px', sortable: true },
-    { key: 'compressedSize', title: $t('compress.size'), width: '88px', sortable: true, align: 'right' },
-    { key: 'fileSize', title: $t('compress.origin'), width: '96px', sortable: true, align: 'right' },
+    { key: 'fileSize', title: $t('compress.size'), width: '88px', sortable: true, align: 'right' },
+    { key: 'compressedSize', title: $t('compress.packed'), width: '96px', sortable: true, align: 'right' },
     { key: 'action', title: '', width: '44px', align: 'center' },
 ];
 
@@ -189,8 +189,8 @@ export default function FileItems({ items, loaded, onOpenPath }: FileItemsProps)
                                 </span>
                             </td>
                             <td className="zip-cell-muted">{entry.modifyDateTime ?? ''}</td>
-                            <td className="align-right">{entry.compressedSize ?? ''}</td>
                             <td className="align-right">{entry.fileSize ?? ''}</td>
+                            <td className="align-right">{entry.compressedSize ?? ''}</td>
                             <td className="align-center">
                                 {entry.name === '..' || entry.isDirectory ? null : (
                                     <DeleteButton entryName={entry.entryName!} />

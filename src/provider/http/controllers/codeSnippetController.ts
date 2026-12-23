@@ -1,5 +1,4 @@
 import { EOL } from 'os';
-import * as url from 'url';
 import { Clipboard, env, window, TextDocument, Range } from 'vscode';
 import { HARCookie, HARHeader, HARHttpRequest, HARPostData } from '../models/harHttpRequest';
 import { HttpRequest } from '../models/httpRequest';
@@ -35,7 +34,7 @@ export class CodeSnippetController {
         const httpRequest = await createRequestParser(text).parseHttpRequest(null, false);
 
         const harHttpRequest = this.convertToHARHttpRequest(httpRequest);
-        const addPrefix = !(url.parse(harHttpRequest.url).protocol);
+        const addPrefix = !/^[a-z0-9.+-]+:/i.test(harHttpRequest.url);
         const originalUrl = harHttpRequest.url;
         if (addPrefix) {
             harHttpRequest.url = `http://${originalUrl}`;

@@ -562,6 +562,8 @@ interface IOptions {
     codeMirrorTheme?: ICodeMirrorTheme | string;
     /** Mermaid 图表主题。默认值: 'Auto' */
     mermaidTheme?: IMermaidTheme | string;
+    /** PlantUML server that draws diagrams (http or https URL). Default: https://www.plantuml.com/plantuml */
+    plantumlServer?: string;
     /** 阻止 macOS Option 键输入特殊符号。默认值: true */
     preventMacOptionKey?: boolean;
     /** 图标。默认值: 'ant' */
@@ -621,17 +623,8 @@ interface IOptions {
     /** 编辑器中选中文字后触发 */
     select?(value: string): void;
 
-    /** 打开 About 面板时触发 */
-    onAboutOpen?(): void;
-
     /** Ctrl/⌘+单击、双击或中键打开链接时触发；未配置则使用浏览器默认行为 */
     onLinkClick?(payload: ILinkClickPayload, event: MouseEvent, vditor: IVditor): void;
-
-    /** 点击赞助 Logo 后触发 */
-    onSponsorLogoClick?(): void;
-
-    /** 点击赞助站点后触发 */
-    onSponsorSiteClick?(): void;
 
     /** 遥测事件回调；配置后 vditor 内部通过 telemetry() 上报 */
     onTelemetry?(event: string, properties?: Record<string, string | number | boolean>): void;

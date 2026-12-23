@@ -10,6 +10,7 @@ import * as vscode from 'vscode';
 import { Holder } from './markdown/holder';
 import { convertMd } from "./markdown/markdown-pdf";
 import { Global, i18n } from "@/common/global";
+import { getPlantumlServer } from "@/common/plantumlServer";
 
 export type ExportType = 'pdf' | 'html' | 'docx';
 
@@ -47,6 +48,7 @@ export class MarkdownService {
             type,
             "styles": [],
             withoutOutline,
+            plantumlServer: getPlantumlServer(),
             // chromium path
             "executablePath": this.getChromiumPath(),
             // puppeteer launch args (useful for Linux servers running as root)
@@ -241,7 +243,7 @@ export class MarkdownService {
     public switchEditor(uri: vscode.Uri) {
         const editor = vscode.window.activeTextEditor;
         if (!uri) uri = editor?.document.uri;
-        const type = editor ? 'cweijan.markdownViewer' : 'default';
+        const type = editor ? 'zion-docs.markdownViewer' : 'default';
         vscode.commands.executeCommand('vscode.openWith', uri, type);
     }
 

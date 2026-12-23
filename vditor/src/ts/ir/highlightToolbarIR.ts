@@ -58,6 +58,10 @@ export const highlightToolbarIR = (vditor: IVditor) => {
             setCurrentToolbar(vditor.toolbar.elements, ["strike"]);
         }
 
+        if (hasClosestByAttribute(typeElement, "data-type", "mark")) {
+            setCurrentToolbar(vditor.toolbar.elements, ["mark"]);
+        }
+
         const aElement = hasClosestByAttribute(typeElement, "data-type", "a");
         if (aElement) {
             setCurrentToolbar(vditor.toolbar.elements, ["link"]);
@@ -79,14 +83,14 @@ export const highlightToolbarIR = (vditor: IVditor) => {
 
         const codeBlockElement = hasClosestByAttribute(typeElement, "data-type", "code-block");
         if (codeBlockElement) {
-            disableToolbar(vditor.toolbar.elements, ["headings", "bold", "italic", "strike", "line", "quote",
-                "list", "ordered-list", "check", "code", "inline-code", "upload", "link", "table"]);
+            disableToolbar(vditor.toolbar.elements, ["headings", "bold", "italic", "strike", "underline", "mark", "text-color", "background-color", "text-style", "clear-format", "line", "quote",
+                "list", "ordered-list", "check", "code", "inline-code", "upload", "link", "table", "callout", "insert"]);
             setCurrentToolbar(vditor.toolbar.elements, ["code"]);
         }
 
         const codeElement = hasClosestByAttribute(typeElement, "data-type", "code");
         if (codeElement) {
-            disableToolbar(vditor.toolbar.elements, ["headings", "bold", "italic", "strike", "line", "quote",
+            disableToolbar(vditor.toolbar.elements, ["headings", "bold", "italic", "strike", "underline", "mark", "text-color", "background-color", "text-style", "clear-format", "line", "quote",
                 "list", "ordered-list", "check", "code", "upload", "link", "table"]);
             setCurrentToolbar(vditor.toolbar.elements, ["inline-code"]);
         }

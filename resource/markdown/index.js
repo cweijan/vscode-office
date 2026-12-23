@@ -2,6 +2,7 @@ import { getToolbar, bindShortcut, createContextMenu, setAIAvailable, } from "./
 import { observeWorkspaceAbsoluteImages, createMarkdownValueReader, restoreWorkspaceBaseUrls, } from "./imagePath.js";
 import { mapVscodeLanguageToVditorLang } from "./lang.js";
 import { bindLinkErrors } from "./linkError.js";
+import { liftInlineMarkers } from "./inlineMarkers.js";
 
 handler.on("open", async (md) => {
   const { content, rootPath, workspaceBaseUrl, documentCacheId, pendingFragment, shouldRestoreFocus, config, fileName } = md;
@@ -16,7 +17,7 @@ handler.on("open", async (md) => {
   let editor;
   const getMarkdownValue = createMarkdownValueReader(() => editor, workspaceBaseUrl);
   editor = new Vditor('vditor', {
-    value: content,
+    value: liftInlineMarkers(content),
     cdn: rootPath,
     preventMacOptionKey: config.preventMacOptionKey !== false,
     height: '100%',
@@ -32,15 +33,13 @@ handler.on("open", async (md) => {
     editorTheme,
     codeMirrorTheme,
     mermaidTheme,
+    plantumlServer: config.plantumlServer,
     lang: mapVscodeLanguageToVditorLang(language),
     tab: '\t',
     toolbar: await getToolbar(rootPath, () => {
       handler.emit('doSave', getMarkdownValue());
       editor?.markSaved();
     }),
-    onAboutOpen: () => handler.emit('openAbout'),
-    onSponsorLogoClick: () => handler.emit('openSponsor'),
-    onSponsorSiteClick: () => handler.emit('openExternal', 'https://database-client.com/'),
     onLinkClick(payload, event) {
       const isCompose = event.metaKey || event.ctrlKey;
       if (payload.action !== "dblclick" && !(payload.action === "click" && isCompose)) {
@@ -120,6 +119,9 @@ handler.on("open", async (md) => {
       },
     },
     after() {
+      // Tell the extension how the editor serialises the file it was given, so saving can
+      // keep the lines the user did not touch exactly as they are in the file.
+      handler.emit('markdownBaseline', { source: content, value: getMarkdownValue() });
       bindLinkErrors(handler, editor);
       const { viewerSettings } = md;
       observeWorkspaceAbsoluteImages(document.getElementById('vditor'), workspaceBaseUrl);
@@ -156,11 +158,11 @@ handler.on("open", async (md) => {
         if (document.querySelector("[data-type='yaml-front-matter'].vditor-code-block--cm .cm-editor.cm-focused")) {
           return;
         }
-        if (getMarkdownValue() === content) {
-          return;
+        if (getMarkdownValue() !== content) {
+          editor.setValue(liftInlineMarkers(content));
+          editor.markSaved();
         }
-        editor.setValue(content);
-        editor.markSaved();
+        handler.emit('markdownBaseline', { source: content, value: getMarkdownValue() });
       })
       handler.on("insertImageMarkdown", (markdown) => {
         editor.insertMarkdown(markdown);

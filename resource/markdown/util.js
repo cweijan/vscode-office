@@ -15,6 +15,12 @@ export async function getToolbar(resPath, onSave = null) {
         "bold",
         "italic",
         "strike",
+        "underline",
+        "mark",
+        "text-color",
+        "background-color",
+        "text-style",
+        "clear-format",
         "link",
         "|",
         {
@@ -44,16 +50,21 @@ export async function getToolbar(resPath, onSave = null) {
         "list",
         "ordered-list",
         "check",
+        "outdent",
+        "indent",
         "table",
         "|",
         "quote",
+        "callout",
         "code",
         "inline-code",
+        "insert",
         "|",
         "undo",
         "redo",
         "|",
         "find",
+        "edit-mode",
         "ai-settings",
         "settings"
     ]
@@ -200,7 +211,7 @@ export const createContextMenu = (editor) => {
                 break
             case 'paste':
                 if (document.getSelection()?.toString()) { document.execCommand('delete') }
-                vscodeEvent.emit('command', 'office.markdown.paste')
+                vscodeEvent.emit('command', 'zion-docs.markdown.paste')
                 break
             case 'exportPdf':
                 vscodeEvent.emit('export', { type: 'pdf' })

@@ -1,5 +1,84 @@
 # Change log
 
+# 1.0.3 2026-12-22
+
+- New Marketplace page, written for everyone: what Zion Docs does in plain words, with
+  screenshots of Word, Excel, PowerPoint, PDF and Markdown files. Developer instructions
+  moved to CONTRIBUTING.md.
+- The extension is now listed as "Zion Docs – Office, PDF & Markdown Viewer", with search
+  keywords such as office, word, excel, powerpoint and pdf, so it is easier to find.
+
+# 1.0.2 2026-12-22
+
+- Markdown Editor: saving no longer rewrites lines you did not edit. Before, the editor
+  reformatted the whole file on save (`- [x]` became `- [X]`, tables were padded, blank
+  lines gained spaces). Now only the lines you changed are written; a table or list you
+  edit inside still gets the editor's formatting for that block.
+- Archive viewer: the "Size" column now shows each file's real size, and a new "Packed"
+  column shows the compressed size. 7z, tar and rar archives show sizes as "234k" like
+  zip does, and folders show the total of their contents.
+- Font viewer: fonts with tens of thousands of glyphs open in seconds instead of half a
+  minute. Glyphs are drawn as they scroll into view, clicking a glyph no longer redraws
+  the whole list, and searching for text like "(" no longer breaks the view.
+- `.pjpeg` and `.pjp` images open in the image viewer. Before, they opened as a binary
+  file in the text editor, because VS Code's own image preview does not know them.
+- Archive viewer: password-protected rar and 7z archives work. Archives with an
+  encrypted file list now ask for the password when they open, instead of showing an
+  error and loading forever. Opening a password-protected file inside a rar or 7z now
+  asks for the password; before, nothing happened. A wrong password now says
+  "Wrong password" instead of showing an empty archive or "data are damaged".
+- Markdown Editor: bold, italic or struck-through text inside a colour tag, such as
+  `<span style="color: red">**12%**</span>` from other apps, now shows instead of a blank.
+  The line stays as it is in the file unless you edit it; then it is saved as
+  `**<span style="color: red">12%</span>**`, the form the colour button writes.
+
+# 1.0.1 2026-12-22
+
+- New icon: a folded-paper Z in cream, navy and orange.
+- The Marketplace page banner is now cream to match.
+
+# 1.0.0 2026-12-22
+
+First release of Zion Docs, a fork of Office Viewer 4.2.3 by Weijan Chen.
+
+Markdown Editor:
+
+- Add text colour and background colour, from a palette or any custom colour.
+- Add underline, highlight, superscript, subscript, keyboard key and clear formatting.
+- Add callouts (Note, Tip, Important, Warning, Caution) and indent and outdent buttons.
+- Add an Insert menu: table of contents, footnote, math block, Mermaid diagram, collapsible section and today's date.
+- Draw PlantUML diagrams over HTTPS. The new `zion-docs.plantumlServer` setting lets you use your own server.
+
+Other changes from Office Viewer:
+
+- New name, icon and publisher (`zion-tech.zion-docs`). All commands and settings now start with `zion-docs.`, so settings from Office Viewer don't carry over.
+- Remove the "Supported by Database Client" ads.
+- Remove telemetry: Zion Docs collects no usage data.
+- Remove highlighting for nginx configuration files, because its grammar is GPL-licensed. Install an nginx extension if you need it. Nginx code blocks in Markdown are still highlighted.
+- Needs VS Code 1.101 (June 2025) or later.
+- Update the libraries behind the archive, spreadsheet, PSD, EPUB, XMind and maths support to versions that fix known security issues. Most of these let a crafted file freeze or crash a viewer.
+- Markdown to Word export skips crafted ICNS images that could make it hang.
+- Spreadsheets: formula results show at most 15 significant digits, as in Excel, so `=1.2*3` shows 3.6, not 3.5999999999999996.
+- Opening a `.class` file without Java installed now says that Java is needed.
+- REST Client: no more `url.parse()` deprecation warning when opening `.http` files.
+
+The entries below are from Office Viewer.
+
+# 4.2.3 2026-10-26
+
+Markdown Editor:
+
+- Add high-contrast light and dark editor themes.
+- Support larger font sizes up to 96px when exporting PDF.
+- Remove the Pro requirement for text-to-speech.
+- Allow interaction with embedded iframes without opening the HTML source editor.
+- Support sending selected Markdown to Codex, Claude Code, and GitHub Copilot Chat from the context menu.
+- Fix tags incorrectly triggering block navigation or opening files when clicked.
+
+Images:
+
+- Keep the editor title in sync with the active image when switching images.
+
 # 4.2.2 2026-10-15
 
 Markdown Editor:

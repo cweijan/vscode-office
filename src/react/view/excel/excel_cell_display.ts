@@ -20,6 +20,8 @@ export function displayCellText(
     }
     if (typeof value === 'boolean') return value ? 'TRUE' : 'FALSE';
     if (typeof value === 'number' && !Number.isFinite(value)) return '#NUM!';
+    // Show 15 significant digits like Excel, so 1.2*3 shows 3.6, not 3.5999999999999996.
+    if (typeof value === 'number') value = Number(value.toPrecision(15));
     if (cell.numFmt && cell.numFmtFormat === style.format && value !== '' && Number.isFinite(Number(value))) {
         try { return SSF.format(cell.numFmt, Number(value)); } catch { /* Use viewer format below. */ }
     }

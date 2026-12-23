@@ -1,50 +1,62 @@
 {
-	"name": "vscode-office",
-	"displayName": "Office Viewer",
-	"description": "View word, excel, powerpoint files and using WYSIWYG editor for markdown.",
-	"version": "4.2.2",
-	"publisher": "cweijan",
+	"name": "zion-docs",
+	"displayName": "Zion Docs – Office, PDF & Markdown Viewer",
+	"description": "Open Word, Excel, PowerPoint and PDF files in VS Code, and write Markdown like in a word processor. Based on Office Viewer by Weijan Chen.",
+	"version": "1.0.3",
+	"license": "MIT",
+	"publisher": "zion-tech",
 	"icon": "image/logo.png",
+	"galleryBanner": {
+		"color": "#FFF4EC",
+		"theme": "light"
+	},
 	"engines": {
-		"vscode": "^1.64.0"
+		"vscode": "^1.101.0",
+		"node": ">=22"
 	},
 	"keywords": [
-		"pdf",
+		"office",
 		"word",
 		"docx",
 		"excel",
 		"xlsx",
+		"xls",
 		"csv",
-		"tsv",
 		"powerpoint",
 		"pptx",
+		"pdf",
+		"document",
+		"viewer",
+		"preview",
+		"spreadsheet",
+		"presentation",
 		"markdown",
+		"wysiwyg",
 		"epub",
-		"svg",
+		"ebook",
+		"zip",
+		"rar",
+		"7z",
+		"archive",
+		"heic",
 		"psd",
 		"xmind",
-		"parquet",
-		"zip",
-		"archive",
+		"svg",
 		"font",
-		"toml",
-		"yaml",
-		"xml",
-		"git",
-		"git-history"
+		"git-history",
+		"http"
 	],
 	"categories": [
 		"Visualization",
 		"Other"
 	],
 	"bugs": {
-		"url": "https://github.com/cweijan/vscode-office/issues",
-		"email": "cweijan@163.com"
+		"url": "https://github.com/anoj-thilina-perera/zion-docs/issues"
 	},
-	"homepage": "https://github.com/cweijan/vscode-office/blob/master/README.md",
+	"homepage": "https://github.com/anoj-thilina-perera/zion-docs#readme",
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/cweijan/vscode-office.git"
+		"url": "https://github.com/anoj-thilina-perera/zion-docs.git"
 	},
 	"activationEvents": [
 		"onStartupFinished"
@@ -66,33 +78,13 @@
 		],
 		"iconThemes": [
 			{
-				"id": "office-material-icon-theme",
-				"label": "Material Icon Theme (Office Viewer)",
+				"id": "zion-docs-material-icon-theme",
+				"label": "Material Icon Theme (Zion Docs)",
 				"path": "./theme/material-icons.json",
 				"_watch": true
 			}
 		],
 		"languages": [
-			{
-				"id": "nginx",
-				"aliases": [
-					"NGINX Conf",
-					"NGINX",
-					"nginx"
-				],
-				"extensions": [
-					".conf",
-					".conf.default",
-					".conf.template",
-					"mime.types",
-					"fastcgi_params",
-					"scgi_params",
-					"uwsgi_params",
-					"nginx.conf",
-					".nginx"
-				],
-				"configuration": "./syntaxes/nginx.configuration.json"
-			},
 			{
 				"id": "kotlin",
 				"aliases": [
@@ -160,14 +152,6 @@
 		],
 		"grammars": [
 			{
-				"language": "nginx",
-				"scopeName": "source.nginx",
-				"path": "./syntaxes/nginx.tmLanguage",
-				"embeddedLanguages": {
-					"meta.embedded.block.lua": "lua"
-				}
-			},
-			{
 				"language": "kotlin",
 				"scopeName": "source.kotlin",
 				"path": "./syntaxes/kotlin.tmLanguage.json"
@@ -201,167 +185,167 @@
 		],
 		"commands": [
 			{
-				"command": "vscode-office.save-response-body",
+				"command": "zion-docs.save-response-body",
 				"title": "Save Response",
 				"icon": "$(save)",
-				"enablement": "!office.extensionHost.web"
+				"enablement": "!zion-docs.extensionHost.web"
 			},
 			{
-				"command": "vscode-office.copy-response-body",
+				"command": "zion-docs.copy-response-body",
 				"title": "Copy Response",
 				"icon": "$(copy)",
-				"enablement": "!office.extensionHost.web"
+				"enablement": "!zion-docs.extensionHost.web"
 			},
 			{
-				"command": "office.markdown.switch",
+				"command": "zion-docs.markdown.switch",
 				"title": "Switch markdown editor",
 				"icon": "$(edit)"
 			},
 			{
-				"command": "office.csv.switch",
+				"command": "zion-docs.csv.switch",
 				"title": "Switch CSV editor",
 				"icon": "$(edit)"
 			},
 			{
-				"command": "office.markdown.paste",
+				"command": "zion-docs.markdown.paste",
 				"title": "Enhance paste in markdown",
-				"enablement": "!office.extensionHost.web"
+				"enablement": "!zion-docs.extensionHost.web"
 			},
 			{
-				"command": "office.html.preview",
+				"command": "zion-docs.html.preview",
 				"title": "Preview HTML"
 			},
 			{
-				"command": "office.gitHistory.view",
+				"command": "zion-docs.gitHistory.view",
 				"title": "View Git History",
 				"icon": "$(history)",
-				"enablement": "!office.extensionHost.web"
+				"enablement": "!zion-docs.extensionHost.web"
 			},
 			{
-				"command": "office.gitHistory.viewFileHistory",
+				"command": "zion-docs.gitHistory.viewFileHistory",
 				"title": "Git: View File History",
 				"icon": "$(git-commit)",
-				"enablement": "!office.extensionHost.web"
+				"enablement": "!zion-docs.extensionHost.web"
 			},
 			{
-				"command": "office.gitHistory.quickSync",
+				"command": "zion-docs.gitHistory.quickSync",
 				"title": "Git: Quick Sync",
 				"icon": "$(sync)",
-				"enablement": "!office.extensionHost.web"
+				"enablement": "!zion-docs.extensionHost.web"
 			}
 		],
 		"keybindings": [
 			{
-				"command": "office.markdown.paste",
+				"command": "zion-docs.markdown.paste",
 				"key": "ctrl+v",
 				"mac": "cmd+v",
-				"when": "editorTextFocus && resourceLangId == markdown && !office.extensionHost.web"
+				"when": "editorTextFocus && resourceLangId == markdown && !zion-docs.extensionHost.web"
 			},
 			{
-				"command": "office.html.preview",
+				"command": "zion-docs.html.preview",
 				"key": "ctrl+shift+v",
 				"when": "editorTextFocus && editorLangId == html"
 			},
 			{
-				"command": "office.markdown.switch",
+				"command": "zion-docs.markdown.switch",
 				"key": "ctrl+alt+e",
 				"mac": "ctrl+cmd+e",
 				"when": "editorTextFocus && editorLangId == markdown"
 			},
 			{
-				"command": "vscode-office.request",
+				"command": "zion-docs.request",
 				"key": "ctrl+enter",
 				"mac": "cmd+enter",
-				"when": "editorTextFocus && editorLangId == 'http' && !office.extensionHost.web"
+				"when": "editorTextFocus && editorLangId == 'http' && !zion-docs.extensionHost.web"
 			}
 		],
 		"menus": {
 			"scm/title": [
 				{
-					"command": "office.gitHistory.view",
+					"command": "zion-docs.gitHistory.view",
 					"group": "navigation",
-					"when": "scmProvider == git && !office.extensionHost.web"
+					"when": "scmProvider == git && !zion-docs.extensionHost.web"
 				},
 				{
-					"command": "office.gitHistory.quickSync",
+					"command": "zion-docs.gitHistory.quickSync",
 					"group": "navigation",
-					"when": "scmProvider == git && config.vscode-office.gitHistory.quickSyncButton && !office.extensionHost.web"
+					"when": "scmProvider == git && config.zion-docs.gitHistory.quickSyncButton && !zion-docs.extensionHost.web"
 				}
 			],
 			"scm/repository": [
 				{
-					"command": "office.gitHistory.view",
+					"command": "zion-docs.gitHistory.view",
 					"group": "navigation",
-					"when": "scmProvider == git && !office.extensionHost.web"
+					"when": "scmProvider == git && !zion-docs.extensionHost.web"
 				}
 			],
 			"scm/resourceState/context": [
 				{
-					"command": "office.gitHistory.viewFileHistory",
-					"when": "config.git.enabled && gitOpenRepositoryCount != 0 && !office.extensionHost.web"
+					"command": "zion-docs.gitHistory.viewFileHistory",
+					"when": "config.git.enabled && gitOpenRepositoryCount != 0 && !zion-docs.extensionHost.web"
 				}
 			],
 			"editor/title": [
 				{
-					"command": "office.gitHistory.viewFileHistory",
+					"command": "zion-docs.gitHistory.viewFileHistory",
 					"group": "navigation@4",
-					"when": "config.git.enabled && gitOpenRepositoryCount != 0 && resourceScheme == file && !office.extensionHost.web"
+					"when": "config.git.enabled && gitOpenRepositoryCount != 0 && resourceScheme == file && !zion-docs.extensionHost.web"
 				},
 				{
-					"command": "office.markdown.switch",
+					"command": "zion-docs.markdown.switch",
 					"when": "resourceExtname == '.md'",
 					"group": "navigation@-2"
 				},
 				{
-					"command": "office.csv.switch",
+					"command": "zion-docs.csv.switch",
 					"when": "resourceExtname == '.csv' || resourceExtname == '.tsv'",
 					"group": "navigation@-2"
 				},
 				{
 					"when": "editorTextFocus && resourceScheme == rest-client-response",
-					"command": "vscode-office.copy-response-body",
+					"command": "zion-docs.copy-response-body",
 					"group": "navigation@0"
 				},
 				{
 					"when": "editorTextFocus && resourceScheme == rest-client-response",
-					"command": "vscode-office.save-response-body",
+					"command": "zion-docs.save-response-body",
 					"group": "navigation@2"
 				}
 			],
 			"editor/context": [
 				{
-					"command": "office.gitHistory.viewFileHistory",
+					"command": "zion-docs.gitHistory.viewFileHistory",
 					"group": "git",
-					"when": "config.git.enabled && gitOpenRepositoryCount != 0 && resourceScheme == file && !office.extensionHost.web"
+					"when": "config.git.enabled && gitOpenRepositoryCount != 0 && resourceScheme == file && !zion-docs.extensionHost.web"
 				},
 				{
-					"command": "office.html.preview",
+					"command": "zion-docs.html.preview",
 					"group": "navigation@1",
 					"when": "editorTextFocus && editorLangId == html"
 				},
 				{
-					"command": "vscode-office.save-response-body",
+					"command": "zion-docs.save-response-body",
 					"group": "http@2",
-					"when": "editorTextFocus && resourceScheme == rest-client-response && !office.extensionHost.web"
+					"when": "editorTextFocus && resourceScheme == rest-client-response && !zion-docs.extensionHost.web"
 				},
 				{
-					"command": "vscode-office.copy-response-body",
+					"command": "zion-docs.copy-response-body",
 					"group": "http@4",
-					"when": "editorTextFocus && resourceScheme == rest-client-response && !office.extensionHost.web"
+					"when": "editorTextFocus && resourceScheme == rest-client-response && !zion-docs.extensionHost.web"
 				}
 			],
 			"explorer/context": [
 				{
-					"command": "office.gitHistory.viewFileHistory",
+					"command": "zion-docs.gitHistory.viewFileHistory",
 					"group": "git",
-					"when": "config.git.enabled && gitOpenRepositoryCount != 0 && resourceScheme == file && !office.extensionHost.web"
+					"when": "config.git.enabled && gitOpenRepositoryCount != 0 && resourceScheme == file && !zion-docs.extensionHost.web"
 				}
 			]
 		},
 		"customEditors": [
 			{
-				"viewType": "cweijan.officeViewer",
-				"displayName": "Office Viewer",
+				"viewType": "zion-docs.officeViewer",
+				"displayName": "Zion Docs",
 				"selector": [
 					{
 						"filenamePattern": "*.xls"
@@ -446,11 +430,17 @@
 					},
 					{
 						"filenamePattern": "*.heic"
+					},
+					{
+						"filenamePattern": "*.pjpeg"
+					},
+					{
+						"filenamePattern": "*.pjp"
 					}
 				]
 			},
 			{
-				"viewType": "cweijan.archiveViewer",
+				"viewType": "zion-docs.archiveViewer",
 				"displayName": "Archive Viewer",
 				"selector": [
 					{
@@ -486,8 +476,8 @@
 				]
 			},
 			{
-				"viewType": "cweijan.imageViewer",
-				"displayName": "Image Preview (Office Viewer)",
+				"viewType": "zion-docs.imageViewer",
+				"displayName": "Image Preview (Zion Docs)",
 				"priority": "option",
 				"selector": [
 					{
@@ -518,18 +508,12 @@
 						"filenamePattern": "*.jpeg"
 					},
 					{
-						"filenamePattern": "*.pjpeg"
-					},
-					{
-						"filenamePattern": "*.pjp"
-					},
-					{
 						"filenamePattern": "*.webp"
 					}
 				]
 			},
 			{
-				"viewType": "cweijan.markdownViewer",
+				"viewType": "zion-docs.markdownViewer",
 				"displayName": "Markdown Editor",
 				"selector": [
 					{
@@ -553,7 +537,7 @@
 				]
 			},
 			{
-				"viewType": "cweijan.htmlViewer",
+				"viewType": "zion-docs.htmlViewer",
 				"displayName": "Html Viewer",
 				"priority": "option",
 				"selector": [
@@ -569,7 +553,7 @@
 				]
 			},
 			{
-				"viewType": "cweijan.parquetViewer",
+				"viewType": "zion-docs.parquetViewer",
 				"displayName": "Parquet Viewer",
 				"priority": "option",
 				"selector": [
@@ -579,7 +563,7 @@
 				]
 			},
 			{
-				"viewType": "cweijan.classViewer",
+				"viewType": "zion-docs.classViewer",
 				"displayName": "Java Decompiler",
 				"selector": [
 					{
@@ -593,7 +577,7 @@
 				"title": "Git History",
 				"order": 98,
 				"properties": {
-					"vscode-office.gitHistory.quickSyncButton": {
+					"zion-docs.gitHistory.quickSyncButton": {
 						"type": "boolean",
 						"default": false,
 						"description": "Show Quick Sync button in Source Control (Git) title toolbar."
@@ -604,12 +588,12 @@
 				"title": "Markdown",
 				"order": 1,
 				"properties": {
-					"vscode-office.preventMacOptionKey": {
+					"zion-docs.preventMacOptionKey": {
 						"type": "boolean",
 						"default": true,
 						"description": "Prevent MacOS option key in the markdown editor."
 					},
-					"vscode-office.editorTheme": {
+					"zion-docs.editorTheme": {
 						"type": "string",
 						"enum": [
 							"Auto",
@@ -626,7 +610,7 @@
 						"default": "Auto",
 						"markdownDescription": "The theme for the Markdown editor."
 					},
-					"vscode-office.codeMirrorTheme": {
+					"zion-docs.codeMirrorTheme": {
 						"type": "string",
 						"enum": [
 							"Auto",
@@ -644,7 +628,7 @@
 						"default": "Auto",
 						"markdownDescription": "CodeMirror syntax theme for code blocks in the Markdown editor."
 					},
-					"vscode-office.mermaidTheme": {
+					"zion-docs.mermaidTheme": {
 						"type": "string",
 						"enum": [
 							"Auto",
@@ -660,7 +644,15 @@
 						"default": "Auto",
 						"markdownDescription": "Mermaid diagram theme in the Markdown editor. Auto follows the editor theme."
 					},
-					"vscode-office.editMode": {
+					"zion-docs.plantumlServer": {
+						"type": "string",
+						"default": "https://www.plantuml.com/plantuml",
+						"scope": "machine",
+						"pattern": "^(https?://[^\\s\"'<>]+)?$",
+						"patternErrorMessage": "Enter an address that starts with http:// or https://.",
+						"markdownDescription": "PlantUML server that draws PlantUML diagrams, in the Markdown editor and in exports. The text of each diagram is sent to this server. To keep diagrams private, run your own server (for example the `plantuml/plantuml-server` Docker image) and enter its address, such as `http://localhost:8080`. Applies to Markdown files opened after the change."
+					},
+					"zion-docs.editMode": {
 						"type": "string",
 						"enum": [
 							"wysiwyg",
@@ -669,22 +661,22 @@
 						"default": "wysiwyg",
 						"markdownDescription": "Default edit mode for the Markdown editor."
 					},
-					"vscode-office.restoreViewState": {
+					"zion-docs.restoreViewState": {
 						"type": "boolean",
 						"default": true,
 						"markdownDescription": "Restore caret focus when opening a Markdown file. Scroll position is always restored."
 					},
-					"vscode-office.workspacePathAsImageBasePath": {
+					"zion-docs.workspacePathAsImageBasePath": {
 						"type": "boolean",
 						"default": false,
 						"description": "Using workspace path as markdown image base path."
 					},
-					"vscode-office.pasteImageToWorkspacePath": {
+					"zion-docs.pasteImageToWorkspacePath": {
 						"type": "boolean",
 						"default": false,
 						"description": "Paste markdown images into the workspace path and insert image links with a leading slash."
 					},
-					"vscode-office.pasterImgPath": {
+					"zion-docs.pasterImgPath": {
 						"type": "string",
 						"default": "image/${fileName}/${now}.${ext}",
 						"description": "Markdown paste image path, variables: workspaceDir, fileName, now, date (YYYYMMDD), uuid, ext (file extension)."
@@ -695,11 +687,11 @@
 				"title": "Markdown PDF",
 				"order": 2,
 				"properties": {
-					"vscode-office.chromiumPath": {
+					"zion-docs.chromiumPath": {
 						"type": "string",
 						"description": "Set the chromium browser location for exporting markdown pdf."
 					},
-					"vscode-office.puppeteerArgs": {
+					"zion-docs.puppeteerArgs": {
 						"type": "array",
 						"items": {
 							"type": "string"
@@ -707,7 +699,7 @@
 						"default": [],
 						"description": "Additional arguments to pass to Puppeteer/Chromium when exporting PDF. Example: [\"--no-sandbox\", \"--disable-setuid-sandbox\"] for Linux servers running as root."
 					},
-					"vscode-office.pdfMarginTop": {
+					"zion-docs.pdfMarginTop": {
 						"type": "integer",
 						"default": 25,
 						"description": "Printed pdf default top margin."
@@ -718,13 +710,13 @@
 				"title": "HTTP Client",
 				"order": 3,
 				"properties": {
-					"vscode-office.followredirect": {
+					"zion-docs.followredirect": {
 						"type": "boolean",
 						"default": true,
 						"scope": "resource",
 						"description": "Follow HTTP 3xx responses as redirects."
 					},
-					"vscode-office.environmentVariables": {
+					"zion-docs.environmentVariables": {
 						"type": "object",
 						"default": {
 							"$shared": {}
@@ -732,7 +724,7 @@
 						"scope": "resource",
 						"markdownDescription": "Sets the environments and custom variables belongs to it."
 					},
-					"vscode-office.previewOption": {
+					"zion-docs.previewOption": {
 						"type": "string",
 						"enum": [
 							"full",
@@ -744,7 +736,7 @@
 						"scope": "resource",
 						"description": "Response preview output option"
 					},
-					"vscode-office.previewColumn": {
+					"zion-docs.previewColumn": {
 						"type": "string",
 						"enum": [
 							"current",
@@ -754,7 +746,7 @@
 						"scope": "resource",
 						"description": "Response preview column option"
 					},
-					"vscode-office.formParamEncodingStrategy": {
+					"zion-docs.formParamEncodingStrategy": {
 						"type": "string",
 						"enum": [
 							"automatic",
@@ -765,19 +757,19 @@
 						"scope": "resource",
 						"description": "Form param encoding strategy for x-www-form-urlencoded body"
 					},
-					"vscode-office.addRequestBodyLineIndentationAroundBrackets": {
+					"zion-docs.addRequestBodyLineIndentationAroundBrackets": {
 						"type": "boolean",
 						"default": true,
 						"scope": "resource",
 						"description": "Add line indentation around brackets in request body"
 					},
-					"vscode-office.decodeEscapedUnicodeCharacters": {
+					"zion-docs.decodeEscapedUnicodeCharacters": {
 						"type": "boolean",
 						"default": false,
 						"scope": "resource",
 						"description": "Decode escaped unicode characters in response body."
 					},
-					"vscode-office.logLevel": {
+					"zion-docs.logLevel": {
 						"type": "string",
 						"enum": [
 							"error",
@@ -789,26 +781,11 @@
 						"scope": "resource",
 						"description": "The verbosity of logging in the REST output panel"
 					},
-					"vscode-office.enableCustomVariableReferencesCodeLens": {
+					"zion-docs.enableCustomVariableReferencesCodeLens": {
 						"type": "boolean",
 						"default": true,
 						"scope": "resource",
 						"description": "Enable custom variable references CodeLens in request file"
-					}
-				}
-			},
-			{
-				"title": "Telemetry",
-				"order": 99,
-				"properties": {
-					"vscode-office.enableTelemetry": {
-						"type": "boolean",
-						"default": true,
-						"tags": [
-							"telemetry",
-							"usesOnlineServices"
-						],
-						"markdownDescription": "Enable anonymous usage data collection to help improve Office Viewer. This respects VS Code global telemetry settings (`#telemetry.telemetryLevel#`)."
 					}
 				}
 			}
@@ -816,7 +793,7 @@
 	},
 	"scripts": {
 		"dev": "vite --mode=development",
-		"dev:web": "OFFICE_EXTENSION_TARGET=web vite --mode=development",
+		"dev:web": "cross-env OFFICE_EXTENSION_TARGET=web vite --mode=development",
 		"lint:fix": "eslint \"src/**/*.{ts,tsx}\" --fix",
 		"build": "vite build --mode=production",
 		"package": "vsce package --no-dependencies",
@@ -832,7 +809,9 @@
 		"@typescript-eslint/eslint-plugin": "^8.62.1",
 		"@typescript-eslint/parser": "^8.62.1",
 		"@vitejs/plugin-react": "^6.0.2",
+		"@vscode/vsce": "^4.1.1",
 		"chokidar": "^5.0.0",
+		"cross-env": "^10.1.0",
 		"esbuild": "^0.28.1",
 		"esbuild-plugin-copy": "2.1.1",
 		"eslint": "^9.39.4",
@@ -844,6 +823,7 @@
 		"globals": "^17.7.0",
 		"less": "^4.2.0",
 		"node-unrar-js": "^2.0.2",
+		"ovsx": "^1.5.0",
 		"vite": "^8.0.16",
 		"vite-plugin-static-copy": "^4.1.1"
 	},
@@ -864,7 +844,7 @@
 		"@vscode/extension-telemetry": "^1.5.2",
 		"@zip.js/zip.js": "^2.8.26",
 		"7z-wasm": "^1.2.0",
-		"ag-psd": "^30.1.1",
+		"ag-psd": "^34.2.8",
 		"antd": "^5.15.4",
 		"axios": "^1.18.1",
 		"buffer": "^6.0.3",
@@ -876,14 +856,14 @@
 		"date-format": "^4.0.14",
 		"diff-match-patch": "1.0.5",
 		"epubjs": "^0.3.93",
-		"file-type": "^19.6.0",
+		"file-type": "^22.4.0",
 		"heic2any": "^0.0.4",
 		"highlight.js": "^11.10.0",
 		"hyparquet": "^1.26.1",
 		"hyparquet-writer": "^0.15.7",
 		"iconv-lite": "^0.6.3",
 		"jszip": "^3.10.1",
-		"katex": "^0.16.2",
+		"katex": "^0.19.1",
 		"markdown-it": "^14.1.0",
 		"markdown-it-anchor": "^9.2.0",
 		"markdown-it-checkbox": "^1.1.0",
@@ -892,10 +872,9 @@
 		"markdown-it-obsidian-callouts": "^0.3.4",
 		"markdown-it-plantuml": "^1.4.1",
 		"markdown-it-toc-done-right": "^4.2.0",
-		"mermaid": "^11.15.0",
 		"mind-elixir": "^5.12.2",
 		"mustache": "^4.0.1",
-		"node-html-parser": "^7.0.1",
+		"node-html-parser": "^9.0.22",
 		"opentype.js": "1.3.4",
 		"pdf-lib": "^1.11.2",
 		"pptxviewjs": "^1.1.9",
@@ -913,10 +892,18 @@
 		"react-dom": "^19.2.7",
 		"react-image-gallery": "^1.3.0",
 		"save-svg-as-png": "^1.4.17",
-		"tar": "^7.5.16",
+		"tar": "^8.1.12",
 		"utif": "^3.1.0",
 		"vscode-html-to-docx": "^1.1.3",
-		"xlsx": "^0.18.5",
+		"xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
 		"yaml": "^2.9.0"
+	},
+	"overrides": {
+		"epubjs": {
+			"@xmldom/xmldom": "0.8.15"
+		},
+		"@mind-elixir/import-xmind": {
+			"fast-xml-parser": "^5.12.1"
+		}
 	}
 }

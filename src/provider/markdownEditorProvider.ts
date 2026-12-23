@@ -8,6 +8,7 @@ import { Util } from '../common/util';
 import { Holder } from '../service/markdown/holder';
 import { MarkdownService } from '../service/markdownService';
 import { Global, i18n } from '@/common/global';
+import { getPlantumlServer } from '@/common/plantumlServer';
 import { TelemetryService } from '@/service/telemetryService';
 import { openWikiLink } from '@/service/markdown/wikilink';
 import { streamCustomAI } from '@/service/ai/customAIClient';
@@ -22,6 +23,7 @@ import { ViewerSettingsService } from '@/service/viewerSettingsService';
 import { fileTypeFromPath } from '@/service/officeViewType';
 import { parseWebviewResourceUri } from '@/common/webviewUri';
 import { MarkdownDocumentSync } from '@/service/markdown/documentSync';
+import { preserveUntouchedLines } from '@/service/markdown/preserveFormatting';
 import { openLinkedFile } from '@/service/markdown/linkedFile';
 
 function getRuntimePlatform(): string {
@@ -56,7 +58,7 @@ export class MarkdownEditorProvider implements vscode.CustomTextEditorProvider {
     private aiAbortController: AbortController | null = null;
     private aiCancellationSource: vscode.CancellationTokenSource | null = null;
 
-    private getMarkdownTelemetryProps(configuration = vscode.workspace.getConfiguration("vscode-office")) {
+    private getMarkdownTelemetryProps(configuration = vscode.workspace.getConfiguration("zion-docs")) {
         return {
             editorTheme: String(configuration.get<string>("editorTheme", "Auto")),
             codeTheme: String(configuration.get<string>("codeMirrorTheme", "Auto")),
@@ -78,11 +80,11 @@ export class MarkdownEditorProvider implements vscode.CustomTextEditorProvider {
         MarkdownEditorProvider.configSyncRegistered = true;
         context.subscriptions.push(
             vscode.workspace.onDidChangeConfiguration((event) => {
-                const config = vscode.workspace.getConfiguration('vscode-office');
+                const config = vscode.workspace.getConfiguration('zion-docs');
                 const patch: Partial<Record<MarkdownSyncConfigKey, unknown>> = {};
                 let changed = false;
                 for (const key of MARKDOWN_SYNC_CONFIG_KEYS) {
-                    if (event.affectsConfiguration(`vscode-office.${key}`)) {
+                    if (event.affectsConfiguration(`zion-docs.${key}`)) {
                         patch[key] = config.get(key);
                         changed = true;
                     }
@@ -174,6 +176,18 @@ export class MarkdownEditorProvider implements vscode.CustomTextEditorProvider {
         });
 
         const documentSync = new MarkdownDocumentSync(nextContent => this.updateTextDocument(document, nextContent));
+        // The file's text paired with the editor's serialisation of it. Lets a save keep the
+        // lines the user did not touch as they are, instead of Lute's reformatted version.
+        const normalize = (text: string) => text.replace(/\r/g, '');
+        let baseline: { original: string; editor?: string } = { original: normalize(content) };
+        const toDocumentText = (editorText: string) => {
+            const edited = normalize(editorText);
+            const text = baseline.editor === undefined
+                ? edited
+                : preserveUntouchedLines(baseline.original, baseline.editor, edited);
+            baseline = { original: text, editor: edited };
+            return text;
+        };
         let documentSyncTimer: ReturnType<typeof setTimeout> | undefined;
         let pendingDocumentSync: string | undefined;
         const flushDocumentSync = async () => {
@@ -188,7 +202,8 @@ export class MarkdownEditorProvider implements vscode.CustomTextEditorProvider {
             pendingDocumentSync = undefined;
             await documentSync.update(nextContent);
         };
-        const scheduleDocumentSync = (newContent: string) => {
+        const scheduleDocumentSync = (editorText: string) => {
+            const newContent = toDocumentText(editorText);
             pendingDocumentSync = newContent;
             content = newContent;
             this.updateCount(content);
@@ -199,7 +214,7 @@ export class MarkdownEditorProvider implements vscode.CustomTextEditorProvider {
             // re-parsing on every keystroke (ANTLR token recognition errors in console).
             documentSyncTimer = setTimeout(() => void flushDocumentSync(), 400);
         };
-        const config = vscode.workspace.getConfiguration("vscode-office");
+        const config = vscode.workspace.getConfiguration("zion-docs");
         registerMarkdownWebview(uri, handler);
         handler.panel.onDidDispose(() => {
             void flushDocumentSync();
@@ -225,6 +240,7 @@ export class MarkdownEditorProvider implements vscode.CustomTextEditorProvider {
             // Echoing it back would replace the editor DOM and reset the cursor.
             if (documentSync.isWriteback(updatedText) || content == updatedText) return;
             content = updatedText;
+            baseline = { original: updatedText };
             this.updateCount(content)
             handler.emit("update", updatedText)
         }).on("command", (command) => {
@@ -299,9 +315,15 @@ export class MarkdownEditorProvider implements vscode.CustomTextEditorProvider {
             if (vscode.env.uiKind !== vscode.UIKind.Web) {
                 vscode.commands.executeCommand('revealFileInOS', uri);
             }
+        }).on("markdownBaseline", ({ source, value }: { source: string; value: string }) => {
+            // Ignore it if the document has moved on since the webview loaded `source`.
+            if (normalize(source) === baseline.original && baseline.editor === undefined) {
+                baseline = { original: baseline.original, editor: normalize(value) };
+            }
         }).on("save", (newContent) => {
             scheduleDocumentSync(newContent);
-        }).on("doSave", async (saveContent) => {
+        }).on("doSave", async (editorText) => {
+            const saveContent = toDocumentText(editorText);
             pendingDocumentSync = saveContent;
             content = saveContent;
             await flushDocumentSync();
@@ -312,12 +334,6 @@ export class MarkdownEditorProvider implements vscode.CustomTextEditorProvider {
             new MarkdownService(this.context).exportMarkdown(uri, option)
         }).on('developerTool', () => {
             vscode.commands.executeCommand('workbench.action.toggleDevTools')
-        }).on('openAbout', () => {
-        }).on('openSponsor', () => {
-            vscode.commands.executeCommand(
-                'workbench.extensions.action.showExtensionsWithIds',
-                ['cweijan.vscode-database-client2'],
-            );
         }).on('openExternal', (url: string) => {
             if (url) {
                 vscode.env.openExternal(vscode.Uri.parse(url));
@@ -485,6 +501,7 @@ export class MarkdownEditorProvider implements vscode.CustomTextEditorProvider {
             editorTheme: configuration.get<string>("editorTheme", "Auto"),
             codeMirrorTheme: configuration.get<string>("codeMirrorTheme", "Auto"),
             mermaidTheme: configuration.get<string>("mermaidTheme", "Auto"),
+            plantumlServer: getPlantumlServer(),
             preventMacOptionKey: configuration.get<boolean>("preventMacOptionKey", true),
             markdown: {
                 math: {

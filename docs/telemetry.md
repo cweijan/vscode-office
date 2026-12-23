@@ -1,6 +1,6 @@
 # Telemetry setup (Azure Application Insights)
 
-This guide is for **maintainers** who build and publish Office Viewer. End users should read the **Usage data** section in [README.md](../README.md) or [README-CN.md](../README-CN.md).
+This guide is for **maintainers** of Zion Docs. Telemetry is turned off in Zion Docs (the connection string is empty). Follow this guide only if you decide to turn it on with your own Application Insights resource, and update the README's privacy notes when you do.
 
 ## Overview
 
@@ -122,7 +122,7 @@ customEvents
 | Control | Setting |
 |---------|---------|
 | VS Code global | `telemetry.telemetryLevel` / `telemetry.enableTelemetry` |
-| Extension only | `vscode-office.enableTelemetry` (default: `true`) |
+| Extension only | `zion-docs.enableTelemetry` (default: `true`) |
 
 `@vscode/extension-telemetry` checks `env.isTelemetryEnabled` before sending.
 
@@ -134,14 +134,14 @@ After building the extension, you can inspect declared events:
 code --telemetry > /tmp/vscode-telemetry.json
 ```
 
-If `telemetry.json` is packaged with the extension, Office Viewer events appear in that report.
+If `telemetry.json` is packaged with the extension, Zion Docs events appear in that report.
 
 ## Troubleshooting
 
 | Problem | Check |
 |---------|--------|
 | No events in Logs | Connection string set and non-empty? Rebuilt after change? Wait a few minutes |
-| Still no events | VS Code telemetry off? `vscode-office.enableTelemetry` false? |
+| Still no events | VS Code telemetry off? `zion-docs.enableTelemetry` false? |
 | Events in dev only | Published VSIX built **after** adding the connection string |
 | Query empty filter | Use `ago(24h)` or wider time range in Logs |
 

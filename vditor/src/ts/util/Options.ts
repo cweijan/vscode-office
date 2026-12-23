@@ -68,7 +68,6 @@ export class Options {
                 toolbar: [
                     "outline",
                     "info",
-                    "help",
                 ],
             },
         ],
@@ -95,8 +94,6 @@ export class Options {
         lastLightEditorTheme: "Light",
         lastDarkEditorTheme: "One Dark",
         mermaidTheme: "Auto",
-        onSponsorLogoClick: undefined,
-        onSponsorSiteClick: undefined,
     };
 
     constructor(options: IOptions) {
@@ -155,6 +152,32 @@ export class Options {
             name: "strike",
             prefix: "~~",
             suffix: "~~",
+        }, {
+            icon: getToolbarCodicon("underline"),
+            name: "underline",
+        }, {
+            icon: getToolbarCodicon("mark"),
+            name: "mark",
+            prefix: "==",
+            suffix: "==",
+        }, {
+            icon: getToolbarCodicon("text-color"),
+            name: "text-color",
+        }, {
+            icon: getToolbarCodicon("background-color"),
+            name: "background-color",
+        }, {
+            icon: getToolbarCodicon("text-style"),
+            name: "text-style",
+        }, {
+            icon: getToolbarCodicon("clear-format"),
+            name: "clear-format",
+        }, {
+            icon: getToolbarCodicon("callout"),
+            name: "callout",
+        }, {
+            icon: getToolbarCodicon("insert"),
+            name: "insert",
         }, {
             hotkey: "⌘K",
             icon: getToolbarCodicon("link"),
@@ -271,9 +294,6 @@ export class Options {
         }, {
             icon: getToolbarCodicon("info"),
             name: "info",
-        }, {
-            icon: getToolbarCodicon("help"),
-            name: "help",
         }, {
             icon: getToolbarCodicon("ai-settings"),
             name: "ai-settings",

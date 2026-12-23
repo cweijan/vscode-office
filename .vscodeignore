@@ -25,3 +25,15 @@ yarn.lock
 pnpm-lock.yaml
 pnpm-workspace.yaml
 !package.nls*.json
+scripts/**
+docs/**
+.github/**
+eslint.config.mjs
+index.html
+.claude/**
+CLAUDE.md
+.nvmrc
+image/logo.svg
+
+# README screenshots are linked from GitHub, not needed in the package
+image/README/**
