@@ -64,7 +64,7 @@ jobs:
     environment: release
     permissions:
       contents: write # create the GitHub Release
-      id-token: write # Marketplace trusted publishing (OIDC)
+      id-token: write # Marketplace and Open VSX trusted publishing (OIDC)
     env:
       VERSION: ${{ needs.package.outputs.version }}
       TAG: ${{ github.ref_name }}
@@ -83,10 +83,10 @@ jobs:
           name: vsix
       - name: Publish to the VS Code Marketplace
         run: npx vsce publish --oidc --packagePath "zion-docs-$VERSION.vsix" --skip-duplicate
+      # Trusted publishing: the registry swaps GitHub's OIDC token for a short-lived one. No secret is stored.
+      # Needs the trusted publisher registered at open-vsx.org/user-settings/trusted-publishers.
       - name: Publish to Open VSX
-        env:
-          OVSX_PAT: ${{ secrets.OVSX_PAT }}
-        run: npx ovsx publish "zion-docs-$VERSION.vsix" --skip-duplicate
+        run: npx ovsx publish "zion-docs-$VERSION.vsix" --skip-duplicate --trusted-publishing
       - name: Create the GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
