@@ -83,16 +83,16 @@ const showContextMenu = (menu, clientX, clientY) => {
     menu.style.top = `${top}px`
 }
 
-const getSelectedHtml = () => {
+const getSelectedContent = () => {
     const selection = document.getSelection()
-    if (!selection || selection.rangeCount === 0 || selection.isCollapsed) return ''
+    if (!selection || selection.rangeCount === 0 || selection.isCollapsed) return null
     const editorRoot = document.getElementById('vditor')
-    if (!editorRoot?.contains(selection.anchorNode) || !editorRoot.contains(selection.focusNode)) return ''
+    if (!editorRoot?.contains(selection.anchorNode) || !editorRoot.contains(selection.focusNode)) return null
     const container = document.createElement('div')
     for (let i = 0; i < selection.rangeCount; i++) {
-        container.appendChild(selection.getRangeAt(i).cloneContents())
+        container.appendChild(Vditor.cloneSelectionForCopy(selection.getRangeAt(i)))
     }
-    return container.innerHTML
+    return container
 }
 
 const normalizePlainText = text => {
@@ -117,15 +117,9 @@ const htmlToPlainText = html => {
 }
 
 const getSelectedPlainText = () => {
-    const selection = document.getSelection()
-    if (!selection || selection.rangeCount === 0 || selection.isCollapsed) return ''
-    const editorRoot = document.getElementById('vditor')
-    if (!editorRoot?.contains(selection.anchorNode) || !editorRoot.contains(selection.focusNode)) return ''
-    const container = document.createElement('div')
-    for (let i = 0; i < selection.rangeCount; i++) {
-        container.appendChild(selection.getRangeAt(i).cloneContents())
-    }
-    return htmlToPlainText(container.innerHTML) || normalizePlainText(selection.toString())
+    const selected = getSelectedContent()
+    if (!selected) return null
+    return htmlToPlainText(selected.innerHTML) || normalizePlainText(selected.textContent)
 }
 
 const copyHtml = async (html) => {
@@ -193,10 +187,10 @@ export const createContextMenu = (editor) => {
                 document.execCommand('copy')
                 break
             case 'copyAsHtml':
-                copyHtml(getSelectedHtml() || editor.getHTML())
+                copyHtml(getSelectedContent()?.innerHTML ?? editor.getHTML())
                 break
             case 'copyAsPlainText':
-                copyPlainText(getSelectedPlainText() || htmlToPlainText(editor.getHTML()))
+                copyPlainText(getSelectedPlainText() ?? htmlToPlainText(editor.getHTML()))
                 break
             case 'paste':
                 if (document.getSelection()?.toString()) { document.execCommand('delete') }

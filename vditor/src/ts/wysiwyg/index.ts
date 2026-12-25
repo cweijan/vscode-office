@@ -144,28 +144,16 @@ class WYSIWYG {
         event.stopPropagation();
         event.preventDefault();
 
-        const codeElement = hasClosestByMatchTag(range.startContainer, "CODE");
-        const codeEndElement = hasClosestByMatchTag(range.endContainer, "CODE");
-        if (codeElement && codeEndElement && codeEndElement.isSameNode(codeElement)) {
-            if (codeElement.parentElement.tagName === "PRE") {
-                event.clipboardData.setData("text/plain", range.toString());
-                event.clipboardData.setData("text/html", buildCopiedCodeHTML(codeElement, range.toString(), true));
-                return;
-            }
-
-            event.clipboardData.setData("text/plain", range.toString());
-            event.clipboardData.setData("text/html", buildCopiedCodeHTML(codeElement, range.toString(), false));
-            return;
+        const rangeElement = getRangeElement(range);
+        let codeElement = rangeElement?.closest("code");
+        if (!codeElement && rangeElement?.childElementCount === 1 && rangeElement.firstElementChild.tagName === "CODE") {
+            codeElement = rangeElement.firstElementChild as HTMLElement;
         }
-
-        const rangeElement = (range.commonAncestorContainer.nodeType === Node.ELEMENT_NODE ?
-            range.commonAncestorContainer as HTMLElement :
-            range.commonAncestorContainer.parentElement) as HTMLElement | null;
-        if (rangeElement && rangeElement.children.length === 1 && rangeElement.firstElementChild?.tagName === "CODE") {
-            const onlyCodeChild = rangeElement.firstElementChild as HTMLElement;
-            event.clipboardData.setData("text/plain", range.toString());
-            event.clipboardData.setData("text/html", buildCopiedCodeHTML(onlyCodeChild, range.toString(),
-                rangeElement.tagName === "PRE"));
+        if (codeElement) {
+            const wrapPre = codeElement.parentElement.tagName === "PRE";
+            const text = wrapPre ? range.toString() : cloneSelectionForCopy(range).textContent;
+            event.clipboardData.setData("text/plain", text);
+            event.clipboardData.setData("text/html", buildCopiedCodeHTML(codeElement, text, wrapPre));
             return;
         }
 
@@ -610,6 +598,36 @@ class WYSIWYG {
         });
     }
 }
+
+const getRangeElement = (range: Range) => {
+    const node = range.commonAncestorContainer;
+    return node instanceof Element ? node : node.parentElement;
+};
+
+export const cloneSelectionForCopy = (range: Range) => {
+    const fragment = range.cloneContents();
+    const element = getRangeElement(range);
+    if (!element?.closest(".vditor-wysiwyg") || element.closest("pre:not(.vditor-reset)")) {
+        return fragment;
+    }
+
+    // Lute adds caret markers inside and around inline code. Only edit the copy.
+    const stripPadding = (text: Node | null, padding = /^\u200b+|\u200b+$/g) => {
+        if (text?.nodeType === Node.TEXT_NODE) {
+            text.textContent = text.textContent.replace(padding, "");
+        }
+    };
+    // cloneContents omits the code wrapper when both endpoints are inside it.
+    if (element.closest("code")) {
+        stripPadding(fragment.firstChild);
+    }
+    fragment.querySelectorAll("code:not(pre > code)").forEach(code => {
+        stripPadding(code.previousSibling, /\u200b+$/);
+        stripPadding(code.firstChild);
+        stripPadding(code.nextSibling, /^\u200b+/);
+    });
+    return fragment;
+};
 
 const buildCopiedCodeHTML = (sourceCodeElement: HTMLElement, text: string, wrapPre: boolean) => {
     const codeElement = document.createElement("code");

@@ -70,13 +70,14 @@ import {
     refreshAISettingsToolbarPanel,
     refreshSettingsToolbarPanel,
 } from "./ts/ui/settingsPanel";
-import { WYSIWYG } from "./ts/wysiwyg/index";
+import { cloneSelectionForCopy, WYSIWYG } from "./ts/wysiwyg/index";
 import { input } from "./ts/wysiwyg/input";
 import { ensureEditorBoundaryParagraphs, renderDomByMd } from "./ts/wysiwyg/renderDomByMd";
 import { unbindTypewriterMode } from "./ts/ui/typewriterMode";
 
 class Vditor {
     public static adapterRender = adapterRender;
+    public static cloneSelectionForCopy = cloneSelectionForCopy;
     public static previewImage = previewImage;
     public static codeRender = codeRender;
     public static codeMirrorPreviewRender = codeMirrorPreviewRender;
